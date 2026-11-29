@@ -3,1044 +3,758 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>印 · 活字 | 文化遗产互动体验</title>
+<title>回到发明现场 · 四大发明穿越体验</title>
 <style>
 :root{
-  --paper:#efe7d6;
-  --paper-2:#e4d9c2;
-  --ink:#1b1815;
-  --ink-2:#4a4038;
-  --seal:#a63a2e;
-  --wood-1:#d8b17d;
-  --wood-2:#c0955c;
-  --wood-3:#a4794a;
+  --paper:#efe7d6; --ink:#1b1815; --ink2:#4a4038; --seal:#a63a2e;
   --line:rgba(70,52,32,.22);
-  --shadow:0 10px 30px rgba(60,42,22,.18);
+  --gold:#b08a4f;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
-  margin:0;
-  min-height:100%;
-  color:var(--ink);
+  margin:0;min-height:100%;color:var(--ink);
   font-family:"Kaiti SC","STKaiti","KaiTi","FangSong","Songti SC","SimSun",serif;
-  background:
-    radial-gradient(1200px 700px at 50% -10%, #f6efe0 0%, #e8dcc4 45%, #dccdb2 100%),
-    var(--paper);
+  background:radial-gradient(1200px 700px at 50% -10%, #f6efe0 0%, #e8dcc4 45%, #dccdb2 100%);
   overflow-x:hidden;
 }
 body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:
-    radial-gradient(rgba(120,90,50,.055) 1px, transparent 1.2px),
-    radial-gradient(rgba(120,90,50,.04) 1px, transparent 1.2px);
-  background-size:7px 7px, 11px 11px;
-  background-position:0 0, 3px 5px;
-  opacity:.9;
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.85;
+  background-image:radial-gradient(rgba(120,90,50,.05) 1px,transparent 1.2px);
+  background-size:7px 7px;
 }
-.stage{
-  position:relative;z-index:1;
-  width:min(1180px,96vw);
-  min-height:100vh;
-  margin:0 auto;
-  padding:clamp(14px,2.2vh,28px) 0;
-  display:flex;align-items:center;justify-content:center;
-}
+.stage{position:relative;z-index:1;width:min(1100px,96vw);min-height:100vh;margin:0 auto;padding:24px 0;display:flex;align-items:center;justify-content:center}
 .screen{display:none;width:100%}
-.screen.active{display:flex}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
 
-/* ============ 封面 ============ */
-#cover{position:relative;padding:clamp(26px,4.4vh,52px)}
-#cover.active{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(6px,1.6vh,18px);min-height:min(84vh,760px)}
-#cover::before{content:"";position:absolute;inset:0;border:1px solid rgba(120,90,50,.3);border-radius:2px;pointer-events:none}
-#cover::after{content:"";position:absolute;inset:7px;border:1px solid rgba(120,90,50,.14);pointer-events:none}
-.cover-mark{
-  font-size:clamp(70px,12vh,132px);line-height:.95;letter-spacing:.12em;
-  color:var(--ink);text-shadow:0 2px 0 rgba(255,255,255,.5),0 -1px 0 rgba(0,0,0,.1);
-  display:flex;align-items:center;gap:.18em;
+/* ---------- 顶部 HUD ---------- */
+.hud{
+  position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;
+  display:flex;align-items:center;gap:14px;padding:7px 18px;border-radius:99px;
+  background:rgba(255,252,245,.82);border:1px solid var(--line);
+  font-size:12px;letter-spacing:.12em;color:#7a6852;opacity:0;pointer-events:none;
+  transition:opacity .35s;box-shadow:0 4px 14px rgba(80,60,35,.08);
 }
-.cover-mark .seal{
-  font-size:.22em;letter-spacing:0;color:#fff;background:var(--seal);
-  writing-mode:vertical-rl;padding:.5em .28em;border-radius:3px;line-height:1.05;
-  box-shadow:0 3px 8px rgba(120,30,20,.3);
-  transform:translateY(.1em);
-}
-.cover-sub{font-size:clamp(16px,2.2vh,21px);color:var(--ink-2);letter-spacing:.18em}
-.cover-desc{max-width:720px;font-size:clamp(14px,1.9vh,16.5px);line-height:2;color:#6b5c4c;letter-spacing:.04em}
-.poemPick{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:clamp(2px,1.2vh,12px)}
-.pick{
-  border:1px solid var(--line);background:rgba(255,252,244,.72);
-  border-radius:6px;padding:14px 22px;cursor:pointer;min-width:172px;
-  transition:transform .16s ease, box-shadow .2s ease, background .2s;
-  box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 4px 12px rgba(80,60,35,.08);
-}
-.pick:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(80,60,35,.16);background:#fffdf7}
-.pick b{display:block;font-size:22px;letter-spacing:.2em;font-weight:600}
-.pick span{display:block;margin-top:4px;font-size:12.5px;color:#87735d;letter-spacing:.12em}
-.cover-foot{font-size:13px;color:#8a7761;letter-spacing:.16em;margin-top:clamp(2px,1vh,10px)}
-.cover-foot i{font-style:normal;color:var(--seal)}
+body.inrun .hud{opacity:1}
+.hud b{font-family:Consolas,monospace;color:var(--ink);font-size:14px;letter-spacing:.02em;font-weight:600}
+.hud .hud-era{color:var(--seal);letter-spacing:.16em;font-weight:600}
+.hud .hud-sep{color:#c3b39d}
 
-.custombar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:clamp(2px,1vh,10px)}
-.custombar .cbl{font-size:12.5px;color:#8a7761;letter-spacing:.16em}
-#customInput{
-  width:min(240px,44vw);font-family:inherit;font-size:17px;letter-spacing:.18em;
-  padding:10px 14px;border-radius:4px;border:1px solid var(--line);
-  background:rgba(255,253,246,.85);color:var(--ink);outline:none;text-align:center;
-  box-shadow:inset 0 1px 3px rgba(120,95,60,.12);transition:border-color .2s,box-shadow .2s;
-}
-#customInput:focus{border-color:var(--seal);box-shadow:0 0 0 3px rgba(166,58,46,.13)}
-#customInput::placeholder{color:#b3a28b;letter-spacing:.1em}
-.btn.small{padding:9px 18px;font-size:13px}
-.pcard.short .pchar{font-size:clamp(38px,4vw,54px)}
-
-/* ============ 主界面 ============ */
-#work.active{flex-direction:column;gap:clamp(8px,1.6vh,16px)}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:20px;letter-spacing:.24em;font-weight:600;display:flex;align-items:center;gap:10px}
-.brand small{font-size:11px;letter-spacing:.18em;color:#8a7761;font-weight:400}
-.steps{display:flex;align-items:center;gap:clamp(4px,1vw,12px);flex-wrap:wrap}
-.step{
-  display:flex;align-items:center;gap:6px;font-size:12.5px;color:#9a8873;
-  letter-spacing:.14em;transition:color .3s;
-}
-.step i{
-  font-style:normal;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
-  border:1px solid currentColor;font-size:10.5px;line-height:1;
-}
-.step.done{color:#7a6852}
-.step.done i{background:#7a6852;color:#f3ecdd;border-color:#7a6852}
-.step.active{color:var(--seal);font-weight:600}
-.step.active i{background:var(--seal);color:#fff;border-color:var(--seal);box-shadow:0 0 0 3px rgba(166,58,46,.14)}
-.step-sep{color:#c3b39d;font-size:11px}
-
-.workbody{
-  display:grid;grid-template-columns:minmax(360px,620px) auto;
-  gap:clamp(16px,2vw,34px);align-items:center;justify-content:center;
-}
-.panel{
-  border:1px solid var(--line);border-radius:8px;background:rgba(255,252,245,.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
-  padding:clamp(10px,1.6vh,18px);
-  transition:opacity .45s ease, filter .45s ease;
-}
-body[data-phase="ink"] .panel,
-body[data-phase="rub"] .panel,
-body[data-phase="reveal"] .panel{opacity:.38;filter:saturate(.4);pointer-events:none}
-.panel-head{
-  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
-  border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;
-}
-.panel-head h2{margin:0;font-size:15px;letter-spacing:.24em;font-weight:600}
-.panel-head span{font-size:11.5px;color:#8a7761;letter-spacing:.1em}
-
-#tray{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:flex-start;min-height:120px}
-.block{
-  position:relative;width:clamp(42px,4vw,48px);height:clamp(42px,4vw,48px);
-  border-radius:4px;cursor:pointer;display:grid;place-items:center;
-  background:linear-gradient(158deg,#e0bb87 0%,#c99b60 52%,#ae7f4b 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,248,232,.75),
-    inset 0 -2px 3px rgba(84,52,20,.38),
-    inset 1px 0 0 rgba(255,245,225,.35),
-    0 2px 4px rgba(70,46,20,.28);
-  transition:transform .12s ease, filter .2s, opacity .3s;
-  user-select:none;-webkit-user-select:none;
-}
-.block::before{
-  content:"";position:absolute;inset:5px;border-radius:2px;
-  border:1px solid rgba(122,86,44,.42);
-}
-.block::after{
-  content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;
-  background:repeating-linear-gradient(102deg,rgba(120,80,35,.09) 0 1px,transparent 1px 4px);
-  mix-blend-mode:multiply;opacity:.7;
-}
-.block .ch{
-  font-size:clamp(22px,2vw,26px);line-height:1;font-weight:600;
-  color:rgba(72,45,20,.86);
-  transform:scaleX(-1);
-  text-shadow:0 1px 0 rgba(255,244,220,.6),0 -1px 1px rgba(58,32,12,.35);
-  z-index:1;
-}
-.block:hover{transform:translateY(-3px);filter:brightness(1.06)}
-.block.used{opacity:.2;filter:grayscale(.7);pointer-events:none;transform:none}
-.block.wrong{animation:shake .38s}
-@keyframes shake{
-  0%,100%{transform:translateX(0)}
-  20%{transform:translateX(-5px) rotate(-2deg)}
-  50%{transform:translateX(5px) rotate(2deg)}
-  80%{transform:translateX(-3px)}
-}
-.tray-note{margin-top:10px;font-size:11.5px;color:#8a7761;text-align:center;letter-spacing:.08em;line-height:1.9}
-.tray-note em{font-style:normal;color:var(--seal)}
-
-.platewrap{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
-.plate{
-  position:relative;padding:clamp(10px,1.5vh,16px);border-radius:6px;touch-action:none;
-  background:
-    linear-gradient(150deg,#8d6a44 0%,#7a5735 40%,#66452a 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255,225,185,.18),
-    inset 0 -4px 10px rgba(30,18,8,.5),
-    0 10px 26px rgba(60,40,18,.3);
-}
-.plate::before{
-  content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
-  background:repeating-linear-gradient(94deg,rgba(0,0,0,.06) 0 2px,transparent 2px 7px);
-  mix-blend-mode:multiply;opacity:.6;
-}
-#slots{
-  display:grid;grid-template-columns:repeat(4,var(--cell));grid-template-rows:repeat(5,var(--cell));
-  gap:6px;position:relative;z-index:1;
-  --cell:clamp(50px,5.4vw,72px);
-}
-.slot{
-  position:relative;border-radius:3px;
-  background:rgba(38,26,14,.24);
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.35);
-  display:grid;place-items:center;
-  transition:background .25s;
-}
-.slot .ink{
-  position:absolute;inset:0;border-radius:3px;opacity:0;z-index:2;
-  background:
-    radial-gradient(circle at 32% 26%, rgba(255,240,205,.38) 0%, rgba(120,95,60,.16) 44%, rgba(16,12,8,.42) 100%);
-  mix-blend-mode:normal;transition:opacity .18s ease;
-  box-shadow:inset 0 0 6px rgba(0,0,0,.55);
-}
-.slot .ink::after{
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(78deg,rgba(255,255,255,.035) 0 1px,transparent 1px 5px);
-  opacity:.7;
-}
-.slot.filled{background:linear-gradient(158deg,#d4ae7c,#b1834e)}
-.slot.filled .gch{
-  position:relative;z-index:1;font-size:clamp(26px,2.7vw,32px);line-height:1;font-weight:600;
-  color:rgba(60,36,14,.9);transform:scaleX(-1);
-  text-shadow:0 1px 0 rgba(255,244,220,.55),0 -1px 1px rgba(50,26,8,.35);
-  animation:pop .22s ease;
-}
-@keyframes pop{from{transform:scaleX(-1) scale(.72);opacity:.3}to{transform:scaleX(-1) scale(1);opacity:1}}
-.slot.inked{background:linear-gradient(158deg,#c9a06d 0%,#a07444 55%,#8a5f34 100%)}
-.slot.inked .gch{
-  color:#0a0806;z-index:4;
-  text-shadow:0 1px 0 rgba(255,226,175,.4),0 0 2px rgba(0,0,0,.45);
-}
-
-.paper{
-  position:absolute;inset:clamp(6px,1vh,12px);border-radius:3px;z-index:6;
-  background:
-    radial-gradient(120% 100% at 30% 10%,#fffdf6 0%,#f6efdf 60%,#eadfc8 100%);
-  box-shadow:0 6px 18px rgba(40,28,14,.35),inset 0 0 30px rgba(180,160,120,.25);
-  transform:translateX(118%) rotate(2.4deg);
-  transition:transform .55s cubic-bezier(.22,.9,.24,1), box-shadow .3s, opacity .3s;
-  pointer-events:none;cursor:grab;opacity:0;visibility:hidden;
-}
-.paper.in{transform:translateX(0) rotate(0);pointer-events:auto;opacity:1;visibility:visible}
-.paper.out{transform:translateX(-120%) rotate(-2deg)}
-.paper::after{
-  content:"";position:absolute;inset:0;opacity:.5;
-  background:
-    repeating-linear-gradient(90deg,rgba(160,140,100,.05) 0 1px,transparent 1px 5px),
-    repeating-linear-gradient(0deg,rgba(160,140,100,.04) 0 1px,transparent 1px 7px);
-}
-.brush{
-  position:absolute;left:0;top:0;width:84px;height:84px;border-radius:50%;
-  transform:translate(-50%,-50%);pointer-events:none;z-index:8;opacity:0;
-  background:radial-gradient(circle,rgba(23,20,17,.28) 0%,rgba(23,20,17,.16) 52%,rgba(23,20,17,0) 70%);
-  box-shadow:0 0 0 1px rgba(23,20,17,.28);
-  transition:opacity .2s;
-}
-.plate.inkmode{cursor:none}
-.plate-hint{font-size:11.5px;color:#8a7761;letter-spacing:.14em}
-
-.hintbar{
-  display:flex;align-items:center;gap:clamp(10px,2vw,22px);
-  border:1px solid var(--line);border-radius:8px;background:rgba(255,252,245,.72);
-  padding:clamp(9px,1.4vh,14px) 18px;min-height:64px;flex-wrap:wrap;
-}
-.hintbar .want{
-  display:flex;align-items:center;gap:10px;font-size:13px;color:#8a7761;letter-spacing:.1em;
-}
-.hintbar .want b{
-  font-size:30px;color:var(--ink);letter-spacing:0;line-height:1;
-  text-shadow:0 1px 0 #fff;
-}
-.hintbar .tip{flex:1;font-size:13.5px;color:#5d4f40;letter-spacing:.06em;line-height:1.7;min-width:180px}
-.hintbar .count{font-size:12.5px;color:#8a7761;letter-spacing:.1em;white-space:nowrap}
-.bar{flex:1;height:8px;border-radius:99px;background:rgba(120,95,60,.18);overflow:hidden;min-width:120px;max-width:320px}
-.bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#3a332c,#16130f);transition:width .12s linear}
+/* ---------- 通用按钮 ---------- */
 .btn{
   border:none;cursor:pointer;font-family:inherit;font-size:14px;letter-spacing:.2em;
-  color:#f7f1e3;background:var(--ink);padding:10px 22px;border-radius:4px;
-  box-shadow:0 3px 0 rgba(0,0,0,.25),0 6px 14px rgba(40,30,18,.2);
-  transition:transform .14s, box-shadow .2s, opacity .2s;
+  color:#f7f1e3;background:var(--ink);padding:11px 26px;border-radius:4px;
+  box-shadow:0 3px 0 rgba(0,0,0,.22),0 6px 14px rgba(40,30,18,.18);
+  transition:transform .14s,box-shadow .2s,opacity .2s;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.22),0 10px 18px rgba(40,30,18,.24)}
+.btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.big{padding:14px 42px;font-size:16px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.ghost:hover{background:rgba(255,252,244,.8)}
-.btn.red{background:var(--seal);box-shadow:0 3px 0 rgba(120,30,20,.3),0 6px 14px rgba(120,30,20,.2)}
 
-/* ============ 成印 ============ */
-#result.active{align-items:center;justify-content:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
-.printwrap{position:relative;perspective:900px}
-.pcard{
-  width:clamp(280px,30vw,360px);aspect-ratio:3/4;position:relative;
-  background:
-    radial-gradient(120% 110% at 22% 8%,#fffdf5 0%,#f4ecd9 55%,#e6d9bd 100%);
-  border:1px solid rgba(120,95,60,.25);border-radius:2px;
-  box-shadow:0 22px 44px rgba(50,35,16,.3),0 2px 0 rgba(255,255,255,.7) inset;
-  transform:rotate(-1.4deg);overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  padding:clamp(22px,3vw,30px);
-  animation:cardIn .8s cubic-bezier(.2,.9,.2,1) both;
+/* ---------- 封面 ---------- */
+#cover .coverFrame{
+  width:min(860px,94vw);padding:clamp(28px,5vh,56px) clamp(24px,4vw,60px);
+  border:1px solid rgba(120,90,50,.3);position:relative;text-align:center;
+  background:rgba(255,252,244,.5);box-shadow:0 18px 50px rgba(80,60,35,.12);
 }
-@keyframes cardIn{from{opacity:0;transform:rotate(-1.4deg) translateY(18px) scale(.97)}to{opacity:1;transform:rotate(-1.4deg) translateY(0) scale(1)}}
-.pcard::after{
-  content:"";position:absolute;inset:10px;border:1px solid rgba(120,95,60,.18);pointer-events:none;
+#cover .coverFrame::after{content:"";position:absolute;inset:8px;border:1px solid rgba(120,90,50,.14);pointer-events:none}
+.coverKicker{font-size:12px;letter-spacing:.4em;color:#8a7761}
+.coverTitle{font-size:clamp(42px,7.2vw,76px);margin:12px 0 4px;letter-spacing:.08em;font-weight:600;line-height:1.05}
+.coverTitle span{color:var(--seal)}
+.coverSub{font-size:clamp(14px,1.6vw,17px);letter-spacing:.36em;color:#7a6852;margin:6px 0 18px}
+.coverDesc{font-size:clamp(13px,1.4vw,15px);line-height:2;color:#6b5c4c;margin:0 auto 20px;max-width:560px}
+.timeline{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#7a6852;letter-spacing:.12em;margin-bottom:26px}
+.timeline i{font-style:normal;color:#c3b39d}
+.coverFoot{margin-top:20px;font-size:11.5px;color:#9a8873;letter-spacing:.2em}
+
+/* ---------- 序章 ---------- */
+#story .storyBox{max-width:680px;text-align:left;padding:clamp(24px,4vh,40px)}
+.storyKicker{font-size:12px;letter-spacing:.3em;color:var(--seal);margin-bottom:22px}
+.storyLine{
+  font-size:clamp(16px,1.9vw,20px);line-height:2.2;color:#3d342b;letter-spacing:.05em;
+  margin:0 0 16px;opacity:0;animation:fadeUp .9s forwards;
 }
-.pgrid{display:flex;flex-direction:row-reverse;justify-content:center;gap:clamp(10px,1.4vw,18px);filter:url(#inkrough)}
-.pcol{display:flex;flex-direction:column;align-items:center;gap:2px}
-.pchar{
-  font-size:clamp(24px,2.6vw,32px);line-height:1.18;color:#171411;font-weight:600;
-  text-shadow:0 0 1.2px rgba(23,20,17,.55);
+.storyLine:nth-child(1){animation-delay:.15s}
+.storyLine:nth-child(2){animation-delay:1s}
+.storyLine:nth-child(3){animation-delay:1.9s}
+.storyLine:nth-child(4){animation-delay:2.8s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#btnStoryNext{margin-top:26px;align-self:flex-start;animation:fadeUp .9s 3.7s forwards;opacity:0}
+
+/* ---------- 章节卡 ---------- */
+#chapter .chapBox{
+  width:min(620px,92vw);padding:clamp(26px,4.6vh,48px);
+  border:1px solid rgba(120,90,50,.3);background:rgba(255,252,244,.72);
+  box-shadow:0 18px 44px rgba(80,60,35,.14);position:relative;text-align:center;
 }
-.pseal{
-  position:absolute;left:clamp(16px,2.4vw,26px);bottom:clamp(16px,2.4vw,26px);
-  width:clamp(34px,4vw,44px);height:clamp(34px,4vw,44px);border-radius:2px;
-  background:var(--seal);color:#fdf6ea;display:grid;place-items:center;
-  font-size:clamp(12px,1.4vw,15px);letter-spacing:0;line-height:1.05;
-  writing-mode:vertical-rl;text-orientation:upright;
-  box-shadow:0 2px 5px rgba(120,30,20,.35);
-  opacity:.9;filter:url(#sealrough);
+#chapter .chapBox::after{content:"";position:absolute;inset:7px;border:1px solid rgba(120,90,50,.13);pointer-events:none}
+.chapNum{font-size:12px;letter-spacing:.4em;color:var(--seal)}
+.chapEra{font-size:12.5px;letter-spacing:.24em;color:#8a7761;margin-top:8px}
+#chapter h2{font-size:clamp(30px,4.4vw,46px);margin:14px 0 6px;letter-spacing:.18em;font-weight:600}
+.chapPlace{font-size:12.5px;color:#9a8873;letter-spacing:.16em;margin-bottom:20px}
+.chapIntro{font-size:14px;line-height:2.1;color:#5d4f40;text-align:left;margin:0 0 22px;letter-spacing:.03em}
+.chapGoal{font-size:13px;color:#7a6852;letter-spacing:.06em;margin-bottom:26px;border-top:1px dashed var(--line);padding-top:18px}
+.chapGoal b{color:var(--seal);font-weight:600}
+
+/* ---------- 完成卡 ---------- */
+#done .doneBox{
+  width:min(640px,92vw);padding:clamp(26px,4.6vh,48px);text-align:center;
+  border:1px solid rgba(120,90,50,.3);background:rgba(255,252,244,.78);
+  box-shadow:0 18px 44px rgba(80,60,35,.14);
 }
-.pnote{
-  position:absolute;right:clamp(16px,2.4vw,26px);bottom:clamp(18px,2.6vw,26px);
-  font-size:11.5px;color:#7b6954;letter-spacing:.12em;writing-mode:vertical-rl;
+.doneMark{font-size:12px;letter-spacing:.5em;color:var(--seal)}
+#done h2{font-size:clamp(28px,4vw,42px);margin:10px 0 4px;letter-spacing:.16em}
+.doneText{font-size:14.5px;line-height:2.1;color:#4f4437;margin:14px 0 22px;letter-spacing:.03em}
+.knowCard{text-align:left;border:1px solid var(--line);background:rgba(255,253,246,.7);padding:16px 20px;margin-bottom:26px}
+.knowCard span{font-size:11px;letter-spacing:.3em;color:var(--seal)}
+.knowCard p{margin:8px 0 0;font-size:13px;line-height:1.95;color:#5d4f40}
+
+/* ---------- 小游戏通用 ---------- */
+.game .gameBox{
+  width:min(860px,94vw);padding:clamp(20px,3.4vh,34px);
+  border:1px solid rgba(120,90,50,.26);background:rgba(255,252,244,.66);
+  box-shadow:0 16px 40px rgba(80,60,35,.12);
 }
-.rpanel{max-width:500px;display:flex;flex-direction:column;gap:16px}
-.rpanel h2{margin:0;font-size:26px;letter-spacing:.3em}
-.rpanel .rsub{font-size:12.5px;color:#8a7761;letter-spacing:.16em}
-.rlist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:11px}
-.rlist li{
-  font-size:13.5px;line-height:1.85;color:#5d4f40;padding-left:20px;position:relative;letter-spacing:.02em;
+.gTop{display:flex;justify-content:space-between;font-size:12px;color:#8a7761;letter-spacing:.16em}
+.gNum{color:var(--seal)}
+.gTitle{text-align:center;font-size:clamp(24px,3.2vw,34px);letter-spacing:.34em;margin:10px 0 4px;font-weight:600}
+.gHint{text-align:center;font-size:13.5px;color:#6b5c4c;letter-spacing:.06em;min-height:22px;margin:6px 0 18px}
+.gBar{height:8px;border-radius:99px;background:rgba(120,95,60,.16);overflow:hidden;margin:16px 0 10px}
+.gBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a6a52,#25201a);transition:width .2s}
+.gBar.seal i{background:linear-gradient(90deg,#c07a4a,#a63a2e)}
+
+/* 司南 */
+.dialWrap{display:grid;place-items:center;margin:6px 0 4px}
+.dial{
+  position:relative;width:clamp(240px,34vh,320px);height:clamp(240px,34vh,320px);border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#e7d9bd,#cdb894 62%,#b79f7a);
+  border:1px solid rgba(90,70,40,.4);box-shadow:inset 0 4px 18px rgba(90,70,40,.22),0 10px 26px rgba(80,60,35,.16);
+  touch-action:none;user-select:none;
 }
-.rlist li::before{
-  content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;
-  background:var(--seal);opacity:.75;
+.dial .mark{position:absolute;font-size:13px;color:#7a5f3d;letter-spacing:0;font-weight:600}
+.dial .mn{left:50%;top:12px;transform:translateX(-50%)}
+.dial .ms{left:50%;bottom:12px;transform:translateX(-50%);color:var(--seal)}
+.dial .me{right:14px;top:50%;transform:translateY(-50%)}
+.dial .mw{left:14px;top:50%;transform:translateY(-50%)}
+.needle{position:absolute;left:50%;top:50%;width:10px;height:64%;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);cursor:grab;z-index:2}
+.needle::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#4a3b2a,#8a7050 45%,#3a3027);border-radius:5px 5px 2px 2px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.needle .needleTip{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--seal)}
+.spoon{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,10%);
+  padding:8px 14px;border-radius:99px;background:linear-gradient(160deg,#8d8477,#5f584d);
+  color:#f2ead8;font-size:12px;letter-spacing:.1em;cursor:grab;z-index:3;touch-action:none;
+  box-shadow:0 4px 10px rgba(40,30,20,.3);user-select:none;
 }
-.rlist b{color:var(--ink);font-weight:600}
-.ractions{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
-.ractions .btn{padding:9px 18px;font-size:13.5px;letter-spacing:.16em}
+.spoon:active{cursor:grabbing}
+.spoon.hide{display:none}
+.gFoot{text-align:center;font-size:12px;color:#8a7761;letter-spacing:.14em}
+
+/* 造纸 */
+.paperStage{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:stretch;min-height:190px}
+.mortar{
+  border:1px solid var(--line);border-radius:6px;background:rgba(255,253,246,.6);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  cursor:pointer;user-select:none;font-size:14px;letter-spacing:.2em;color:#5d4f40;
+  transition:transform .1s;
+}
+.mortar:active{transform:scale(.97)}
+.mortar b{font-family:Consolas,monospace;font-size:13px;color:var(--seal);letter-spacing:.04em}
+.mortar.mashDone{opacity:.42;pointer-events:none}
+.vat{
+  position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(214,201,175,.45),rgba(190,174,146,.55));
+  touch-action:none;
+}
+.vat::before{content:"纸浆池";position:absolute;left:14px;top:12px;font-size:11px;letter-spacing:.2em;color:#8a7761}
+.vat .mesh{
+  position:absolute;left:8%;top:50%;transform:translate(0,-50%);
+  width:120px;height:64%;border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(120,95,60,.5) 0 1px,transparent 1px 5px),
+             repeating-linear-gradient(0deg,rgba(120,95,60,.35) 0 1px,transparent 1px 6px);
+  border:1px solid rgba(110,85,50,.55);opacity:.85;
+}
+.vat.drag{background:linear-gradient(180deg,rgba(208,193,164,.6),rgba(176,158,128,.7))}
+.gBtnRow{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+#g2Dry{opacity:.35}
+
+/* 火药 */
+.mix{display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+.mix label{display:grid;grid-template-columns:56px 1fr 44px;align-items:center;gap:14px;font-size:13.5px;letter-spacing:.16em;color:#5d4f40}
+.mix input[type=range]{width:100%;accent-color:#a63a2e}
+.mix b{text-align:right;font-family:Consolas,monospace;color:var(--seal);letter-spacing:.02em}
+.mixTotal{text-align:center;margin:16px 0 4px;font-size:13px;letter-spacing:.14em;color:#7a6852}
+.mixTotal b{color:var(--ink);font-family:Consolas,monospace}
+.mixTotal.bad b{color:var(--seal)}
+.flash{animation:flash .6s}
+@keyframes flash{0%,100%{background:rgba(255,252,244,.66)}40%{background:rgba(255,200,120,.55)}}
+
+/* 印刷 iframe */
+#print.active{padding:0}
+#printFrame{width:100vw;height:100vh;border:0;display:block;background:#e8dcc4}
+
+/* ---------- 尾声 ---------- */
+#ending .endBox{width:min(880px,94vw);text-align:center;padding:clamp(20px,3vh,32px)}
+.endKicker{font-size:12px;letter-spacing:.34em;color:var(--seal)}
+#ending h1{font-size:clamp(26px,3.8vw,40px);letter-spacing:.14em;margin:12px 0 10px;font-weight:600}
+.endText{font-size:14px;line-height:2;color:#5d4f40;max-width:620px;margin:0 auto 22px}
+.endGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+.endCard{border:1px solid var(--line);background:rgba(255,253,246,.6);padding:14px 8px}
+.endCard b{display:block;font-size:15px;letter-spacing:.14em;margin-bottom:6px}
+.endCard span{font-size:11px;color:#8a7761;letter-spacing:.08em}
+.endStats{font-size:14px;letter-spacing:.1em;color:#7a6852;margin-bottom:10px}
+.endStats b{font-family:Consolas,monospace;font-size:22px;color:var(--seal);letter-spacing:.02em}
+#endBest{margin-left:14px;font-size:12px;color:#8a7761}
+.endSplits{list-style:none;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0;margin:0 0 22px;font-size:12px;color:#7a6852;letter-spacing:.06em}
+.endSplits li{border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:rgba(255,253,246,.5)}
+.endBtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.endFoot{margin-top:24px;font-size:11px;color:#9a8873;letter-spacing:.24em}
 
 .toast{
-  position:fixed;left:50%;bottom:38px;transform:translate(-50%,16px);
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,14px);z-index:90;
   background:rgba(27,24,21,.92);color:#f3ecdd;padding:10px 20px;border-radius:99px;
-  font-size:13px;letter-spacing:.14em;opacity:0;pointer-events:none;z-index:99;
-  transition:opacity .25s,transform .25s;white-space:nowrap;
+  font-size:13px;letter-spacing:.14em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.err{
-  position:fixed;left:0;right:0;top:0;z-index:999;background:#a63a2e;color:#fff;
-  font:12px/1.6 monospace;padding:6px 12px;display:none;white-space:pre-wrap;
-}
-.lvtag{
-  font-style:normal;font-size:11px;letter-spacing:.14em;color:#8a7761;
-  border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin-left:4px;
-}
-.timer{display:flex;align-items:center;gap:8px;font-size:12px;color:#8a7761;letter-spacing:.14em;white-space:nowrap}
-.timer b{
-  font-family:Consolas,"SF Mono",monospace;font-size:18px;color:var(--ink);
-  letter-spacing:.04em;min-width:66px;text-align:right;font-weight:600;
-}
-.timer.warn b{color:var(--seal)}
-.pick em{display:block;font-style:normal;margin-top:7px;font-size:11px;color:#8a7761;letter-spacing:.12em;min-height:14px}
-.pick em i{font-style:normal;color:var(--seal)}
-.rtime{font-size:12.5px;color:#8a7761;letter-spacing:.12em;margin-top:7px}
-.rtime b{color:var(--seal);font-family:Consolas,monospace;font-size:14px}
-.newrec{font-style:normal;color:var(--seal);font-weight:600;letter-spacing:.1em}
-@media (max-width:860px){
-  .workbody{grid-template-columns:1fr}
-  #slots{--cell:clamp(40px,9vw,52px)}
-  .block{width:clamp(36px,8vw,42px);height:clamp(36px,8vw,42px)}
+
+@media (max-width:760px){
+  .endGrid{grid-template-columns:repeat(2,1fr)}
+  .paperStage{grid-template-columns:1fr;min-height:auto}
+  .mortar{padding:22px 0}
 }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="inkrough" x="-12%" y="-12%" width="124%" height="124%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-  <filter id="sealrough" x="-12%" y="-12%" width="124%" height="124%">
-    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
+<header class="hud" id="hud">
+  <span class="hud-era" id="hudEra">序章</span>
+  <span class="hud-sep">·</span>
+  <span>总 <b id="hudTotal">00:00</b></span>
+  <span>本章 <b id="hudChap">00:00</b></span>
+</header>
 
-<div class="stage">
+<main class="stage">
 
-  <!-- ================= 封面 ================= -->
+  <!-- ============ 封面 ============ -->
   <section id="cover" class="screen active">
-    <div class="cover-mark"><span>印</span><span class="seal">活字</span></div>
-    <div class="cover-sub">一枚活字，要走完六道工序，才落成一张纸</div>
-    <div class="cover-desc">
-      北宋庆历年间，毕昇以胶泥刻字，一字一印，火烧令坚。<br>
-      现在，字盘交到你手上——<b>所有的字都是反的</b>。找一个、排一个、刷一层墨、覆一张纸、匀力一拓，揭起来就是你的印本。
+    <div class="coverFrame">
+      <div class="coverKicker">一个现代人的四次穿越</div>
+      <h1 class="coverTitle">回到<span>发明</span>现场</h1>
+      <div class="coverSub">纸 ・ 印 刷 ・ 火 药 ・ 指 南 针</div>
+      <p class="coverDesc">2026 年，你在图书馆捡到一枚生锈的铜钱。<br>再睁眼时，你站在四个发明诞生的现场——<br>每次成功，时间裂缝就把你推向下一段历史。<br>走完最后一程，你会回到现在。</p>
+      <div class="timeline">
+        <span>战国 · 司南</span><i>→</i><span>东汉 · 造纸</span><i>→</i><span>唐 · 火药</span><i>→</i><span>北宋 · 活字</span><i>→</i><span>现在</span>
+      </div>
+      <button class="btn big" id="btnStart">开始穿越</button>
+      <div class="coverFoot">四段历史 · 约 5 分钟 · 回到现在</div>
     </div>
-    <div class="poemPick" id="levelList"></div>
-    <div class="custombar">
-      <span class="cbl">或者，自己刻一句</span>
-      <input id="customInput" maxlength="8" placeholder="1–8 个字，如：平安喜乐" autocomplete="off" spellcheck="false">
-      <button class="btn small" id="customStart">开 印</button>
-    </div>
-    <div class="cover-foot">文化遗产创意表达 · 互动体验作品　<i>建议全屏 · 鼠标或触屏</i></div>
   </section>
 
-  <!-- ================= 主界面 ================= -->
-  <section id="work" class="screen">
-    <div class="topbar">
-      <div class="brand">印 · 活字<small id="poemName">静夜思</small><em class="lvtag" id="levelTag">第 1 关</em></div>
-      <div class="steps" id="steps">
-        <div class="step" data-s="0"><i>一</i>检字</div><span class="step-sep">·</span>
-        <div class="step" data-s="1"><i>二</i>排版</div><span class="step-sep">·</span>
-        <div class="step" data-s="2"><i>三</i>刷墨</div><span class="step-sep">·</span>
-        <div class="step" data-s="3"><i>四</i>覆纸</div><span class="step-sep">·</span>
-        <div class="step" data-s="4"><i>五</i>拓印</div><span class="step-sep">·</span>
-        <div class="step" data-s="5"><i>六</i>揭纸</div>
-      </div>
-      <div class="timer" id="timer"><span>用时</span><b id="timerVal">00:00</b></div>
+  <!-- ============ 序章 ============ -->
+  <section id="story" class="screen">
+    <div class="storyBox">
+      <div class="storyKicker">2026 · 市图书馆 · 闭馆前</div>
+      <p class="storyLine">你在旧书库整理一批没人借过的书。</p>
+      <p class="storyLine">一本线装书里，掉出一枚生锈的铜钱。</p>
+      <p class="storyLine">你捏住它——耳边响起纸被撕开的声音。</p>
+      <p class="storyLine">等声音停下，你站在两千三百年前的楚国山林里。</p>
+      <button class="btn" id="btnStoryNext">推开那扇门</button>
     </div>
+  </section>
 
-    <div class="workbody">
-      <aside class="panel">
-        <div class="panel-head"><h2>字 盘</h2><span id="trayCount">待检 20 字</span></div>
-        <div id="tray"></div>
-        <div class="tray-note">字是<em>反刻</em>的，印出来才是正的；字盘里混着大量<em>形近字</em>，差一笔就错</div>
-      </aside>
+  <!-- ============ 章节卡 ============ -->
+  <section id="chapter" class="screen">
+    <div class="chapBox">
+      <div class="chapNum" id="chapNum">第一幕</div>
+      <div class="chapEra" id="chapEra">战国 · 约公元前四世纪</div>
+      <h2 id="chapTitle">司南</h2>
+      <div class="chapPlace" id="chapPlace">楚国 · 山间工坊</div>
+      <p class="chapIntro" id="chapIntro"></p>
+      <div class="chapGoal">任务 · <b id="chapGoal"></b></div>
+      <button class="btn" id="btnChapStart">进入这一段</button>
+    </div>
+  </section>
 
-      <div class="platewrap">
-        <div class="plate" id="plate">
-          <div id="slots"></div>
-          <div class="paper" id="paper"></div>
-          <div class="brush" id="brush"></div>
+  <!-- ============ 完成卡 ============ -->
+  <section id="done" class="screen">
+    <div class="doneBox">
+      <div class="doneMark">发 明 成 功</div>
+      <h2 id="doneTitle">司南</h2>
+      <p class="doneText" id="doneText"></p>
+      <div class="knowCard"><span>后 来 的 事</span><p id="doneKnow"></p></div>
+      <button class="btn" id="btnNextChap">时间裂缝开启 →</button>
+    </div>
+  </section>
+
+  <!-- ============ 第一幕 · 司南 ============ -->
+  <section id="g1" class="screen game">
+    <div class="gameBox">
+      <div class="gTop"><span class="gNum">第一幕 · 战国</span><span>司南</span></div>
+      <h2 class="gTitle">司 南</h2>
+      <p class="gHint" id="g1Hint">按住磁石，沿同一个方向来回摩擦铁针</p>
+      <div class="dialWrap">
+        <div class="dial" id="dial">
+          <span class="mark mn">北</span><span class="mark me">东</span><span class="mark ms">南</span><span class="mark mw">西</span>
+          <div class="needle" id="needle"><i class="needleTip"></i></div>
+          <div class="spoon" id="spoon">磁石</div>
         </div>
-        <div class="plate-hint" id="plateHint">印版 · 竖排右起</div>
       </div>
-    </div>
-
-    <div class="hintbar">
-      <div class="want" id="want"><span>待检</span><b>—</b></div>
-      <div class="tip" id="tip">从字盘里找出它的反字</div>
-      <div class="bar" id="bar" style="display:none"><i></i></div>
-      <div class="count" id="count">0 / 20</div>
-      <button class="btn" id="act" style="display:none">覆 纸</button>
+      <div class="gBar"><i id="g1Bar"></i></div>
+      <div class="gFoot" id="g1Count">磁化 0 / 6</div>
     </div>
   </section>
 
-  <!-- ================= 成印 ================= -->
-  <section id="result" class="screen">
-    <div class="printwrap">
-      <div class="pcard" id="pcard"></div>
-    </div>
-    <div class="rpanel">
-      <div>
-        <h2>印 成</h2>
-        <div class="rsub" id="rsub">《静夜思》 · 二十字 · 一张纸</div>
-        <div class="rtime" id="rtime"></div>
+  <!-- ============ 第二幕 · 造纸 ============ -->
+  <section id="g2" class="screen game">
+    <div class="gameBox">
+      <div class="gTop"><span class="gNum">第二幕 · 东汉</span><span>蔡侯纸</span></div>
+      <h2 class="gTitle">蔡 侯 纸</h2>
+      <p class="gHint" id="g2Hint">先把树皮麻头放进臼里，捣成纸浆</p>
+      <div class="paperStage">
+        <div class="mortar" id="mortar"><span>捣 臼</span><b id="g2Mash">0 / 12</b></div>
+        <div class="vat" id="vat"><div class="mesh" id="mesh"></div></div>
       </div>
-      <ul class="rlist">
-        <li><b>反字</b>——活字必须反刻，印出来才是正的。古人校对的功夫，一半耗在这里。</li>
-        <li><b>检字</b>——字盘里几十枚形近字，日/曰、己/已、未/末，差一笔就印错一整版；毕昇「木格贮之」，找字就是一场检索。</li>
-        <li><b>墨与纸</b>——墨稀则洇、墨稠则糊；拓印要匀力，纸背每一处都吃到墨。</li>
-        <li id="rlast"><b>二十个字</b>——宋代一个熟练印工，一天也只能印几十张纸。</li>
-      </ul>
-      <div class="ractions">
-        <button class="btn" id="dl">下载这张印</button>
-        <button class="btn" id="next" style="display:none">下一关</button>
-        <button class="btn ghost" id="again">再印一张</button>
-        <button class="btn ghost" id="home">回到封面</button>
+      <div class="gBtnRow"><button class="btn" id="g2Dry" disabled>压榨晾干</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 第三幕 · 火药 ============ -->
+  <section id="g3" class="screen game">
+    <div class="gameBox">
+      <div class="gTop"><span class="gNum">第三幕 · 唐</span><span>火药</span></div>
+      <h2 class="gTitle">火 药</h2>
+      <p class="gHint" id="g3Hint">墙上写着：硝七成半，磺一成，炭一成半。先配比，再研磨</p>
+      <div class="mix">
+        <label>硝石 <input type="range" id="salt" min="0" max="100" value="60"><b id="saltV">60</b></label>
+        <label>硫磺 <input type="range" id="sulf" min="0" max="100" value="20"><b id="sulfV">20</b></label>
+        <label>木炭 <input type="range" id="char" min="0" max="100" value="20"><b id="charV">20</b></label>
+      </div>
+      <div class="mixTotal" id="mixTotal">合计 <b id="mixTotalV">100</b>%</div>
+      <div class="gBtnRow">
+        <button class="btn" id="btnGrind">研 磨 <span id="grindCount">0/6</span></button>
+        <button class="btn" id="btnFire" disabled>点 火</button>
       </div>
     </div>
   </section>
 
-</div>
+  <!-- ============ 第四幕 · 活字（iframe） ============ -->
+  <section id="print" class="screen">
+    <iframe id="printFrame" title="活字印刷"></iframe>
+  </section>
+
+  <!-- ============ 尾声 ============ -->
+  <section id="ending" class="screen">
+    <div class="endBox">
+      <div class="endKicker">2026 · 市图书馆 · 你回来了</div>
+      <h1>四件东西，改写了世界</h1>
+      <p class="endText">铜钱还在你手心里。你翻开那本线装书——纸上多了一行字：「你已见过它们出生的样子。」</p>
+      <div class="endGrid">
+        <div class="endCard"><b>造纸术</b><span>105 年 · 蔡伦</span></div>
+        <div class="endCard"><b>印刷术</b><span>1041 年 · 毕昇</span></div>
+        <div class="endCard"><b>火药</b><span>808 年 · 丹房</span></div>
+        <div class="endCard"><b>指南针</b><span>前 4 世纪 · 司南</span></div>
+      </div>
+      <div class="endStats">总用时 <b id="endTotal">00:00</b><span id="endBest"></span></div>
+      <ul class="endSplits" id="endSplits"></ul>
+      <div class="endBtns">
+        <button class="btn" id="btnAgain">再穿越一次</button>
+        <button class="btn ghost" id="btnFree">自由印一张</button>
+      </div>
+      <div class="endFoot">文化遗产创意表达 · 小组作品</div>
+    </div>
+  </section>
+
+</main>
 
 <div class="toast" id="toast"></div>
-<div class="err" id="err"></div>
 
 <script>
 (function(){
 "use strict";
 
-/* ================= 数据：加关卡只改这里 ================= */
-/* decoys = 字盘里混入的干扰字数；inkNeed = 刷墨覆盖率要求（0–1） */
-const LEVELS = [
-  { id:"l1", title:"静夜思",   author:"唐 · 李白",
-    lines:["床前明月光","疑是地上霜","举头望明月","低头思故乡"], decoys:16, inkNeed:0.90 },
-  { id:"l2", title:"春晓",     author:"唐 · 孟浩然",
-    lines:["春眠不觉晓","处处闻啼鸟","夜来风雨声","花落知多少"], decoys:24, inkNeed:0.92 },
-  { id:"l3", title:"登鹳雀楼", author:"唐 · 王之涣",
-    lines:["白日依山尽","黄河入海流","欲穷千里目","更上一层楼"], decoys:32, inkNeed:0.94 },
-  { id:"l4", title:"悯农",     author:"唐 · 李绅",
-    lines:["锄禾日当午","汗滴禾下土","谁知盘中餐","粒粒皆辛苦"], decoys:40, inkNeed:0.96 }
+/* ============ 四段历史 ============ */
+const CHAPTERS = [
+  {
+    game:"g1", num:"第一幕", era:"战国 · 约公元前四世纪", place:"楚国 · 山间工坊",
+    title:"司南", goal:"用磁石磁化铁针，再让针尖停在正南",
+    intro:"你落在一片竹林里。老工匠正对着一块铜盘发愁：「山里的路都一个样，进了林子就分不清南北。」他手里有一块磁石，和一根缝衣针。",
+    done:"针尖稳稳指向南方。老工匠愣了很久，把铜盘揣进怀里——后来，人们叫它「司南」。",
+    know:"司南是最早的指向工具。北宋时，人们把磁化的铁针装上罗盘，航海的人第一次敢离开海岸线。"
+  },
+  {
+    game:"g2", num:"第二幕", era:"东汉 · 元兴元年（105 年）", place:"洛阳 · 尚方令作坊",
+    title:"蔡侯纸", goal:"捣浆、抄纸、压榨晾干，做出一张能写字的纸",
+    intro:"你在洛阳的官署后院醒来。一个叫蔡伦的中常侍正对着一堆树皮、麻头和破渔网皱眉：「缣帛太贵，竹简太重。若有一物，又轻又能写……」",
+    done:"一张湿润的纸从竹帘上揭下来，晾在绳上。蔡伦把纸举向太阳：「就叫它纸。」",
+    know:"蔡伦用树皮、麻头、破布、旧渔网造纸，成本降到普通人用得起。此后一千年，纸一直是知识的容器。"
+  },
+  {
+    game:"g3", num:"第三幕", era:"唐 · 元和三年（808 年）", place:"嵩山 · 炼丹房",
+    title:"火药", goal:"按墙上的方子配比，让它真的燃起来",
+    intro:"嵩山的丹房里，炉火烧了一夜。老道士说他要炼长生药，可罐底每次都是一层黑灰，有时还会「轰」地窜起火苗。他抓起笔，把配比写在墙上。",
+    done:"「轰」的一声，火苗窜起半人高。老道士看着烧焦的眉毛哈哈大笑——长生没炼成，倒炼出了别的东西。",
+    know:"火药本是炼丹的副产物，「一硝二磺三木炭」是古人的配比。它后来改变了战争，也改变了世界。"
+  },
+  {
+    game:"g4", num:"第四幕", era:"北宋 · 庆历年间（1041–1048 年）", place:"杭州 · 书坊",
+    title:"活字", goal:"用活字印出一页诗",
+    intro:"书坊里堆满雕版，一块版只能印一本书。一个叫毕昇的工匠正把胶泥小块排开：「一字一印，烧硬了就能反复用。这版坏了，只换一个字。」",
+    done:"一张带着墨香的纸从版上揭起。毕昇把二十个字一枚枚拆回盘里——下一本书，它们还能再用。",
+    know:"毕昇的胶泥活字，是世界上最早的活字印刷之一。一版可拆、可重排，知识从此可以批量复制。"
+  }
 ];
-/* 通用兜底干扰字（不在诗中才会被用上） */
-const POOL = "日曰未末己已人入大太天夫干千午牛王玉土士今此何故".split("");
-
-/* 形近字表：每个字后面跟它"只差一笔"的兄弟，检字难就难在这里 */
-const CONFUSE = {
-  "床":["麻","林"], "前":["剪","俞"], "明":["朋","昭"], "月":["用","肉"],
-  "光":["先","兆"], "疑":["凝","拟"], "是":["足","匙"], "地":["池","他"],
-  "上":["土","止"], "霜":["雾","露"], "举":["拳","誉"], "头":["买","实"],
-  "望":["忘","妄"], "低":["底","抵"], "思":["恩","总"], "故":["敌","做"],
-  "乡":["夕","幺"],
-  "春":["奉","秦","泰"], "眠":["眼","抿"], "不":["丕","木"], "觉":["学","党"],
-  "晓":["烧","浇"], "处":["外","冬"], "闻":["问","间"], "啼":["蹄","提"],
-  "鸟":["乌","岛"], "夜":["亦","液"], "来":["夹","米"], "风":["凤","夙"],
-  "雨":["两","丙"], "声":["生","尸"], "花":["华","化"], "落":["洛","络"],
-  "知":["和","如"], "多":["名","夕"], "少":["小","沙"],
-  "白":["自","百"], "日":["曰","目"], "依":["衣","仪"], "山":["出","击"],
-  "尽":["昼","尺"], "黄":["曹","普"], "河":["何","呵"], "入":["人","八"],
-  "海":["悔","梅"], "流":["硫","疏"], "欲":["浴","谷"], "穷":["空","穴"],
-  "千":["干","于"], "里":["理","重"], "目":["且","日"], "更":["便","叟"],
-  "一":["二","十"], "层":["屋","屡"], "楼":["搂","缕"],
-  "锄":["助","除"], "禾":["木","未"], "当":["尝","挡"], "午":["牛","干"],
-  "汗":["汉","汁"], "滴":["摘","嫡"], "下":["卞","不"], "土":["士","工"],
-  "谁":["维","推"], "盘":["盆","盈"], "中":["申","甲"], "餐":["粲","参"],
-  "粒":["泣","拉"], "皆":["昆","楷"], "辛":["幸","亲"], "苦":["若","古"]
-};
-
-/* 《千字文》字序——古人给字编号、排字盘用的就是它；这里拿来补足干扰字 */
-const EXTRA_POOL = ("天地玄黄宇宙洪荒辰宿列张寒来暑往秋收冬藏闰余成岁律吕调阳云腾致雨露结为霜"
-  + "金生丽水玉出昆冈剑号巨阙珠称夜光果珍李柰菜重芥姜海咸河淡鳞潜羽翔龙师火帝鸟官人皇"
-  + "始制文字乃服衣裳推位让国有虞陶唐").split("");
-
-/* 组字盘：形近字优先，再用千字文字序补足 */
-function buildDecoys(need, count){
-  const have = {}, seen = {}, out = [];
-  need.forEach(function(n){ have[n.ch] = 1; });
-  function push(ch){
-    if(!ch || have[ch] || seen[ch] || out.length >= count) return;
-    seen[ch] = 1; out.push(ch);
-  }
-  const uniq = [];
-  need.forEach(function(n){ if(uniq.indexOf(n.ch) < 0) uniq.push(n.ch); });
-  for(let pass = 0; pass < 3 && out.length < count; pass++){
-    for(let i = 0; i < uniq.length && out.length < count; i++){
-      const arr = CONFUSE[uniq[i]];
-      if(arr && arr[pass]) push(arr[pass]);
-    }
-  }
-  for(let i = 0; i < EXTRA_POOL.length && out.length < count; i++) push(EXTRA_POOL[i]);
-  for(let i = 0; i < POOL.length && out.length < count; i++) push(POOL[i]);
-  return out;
-}
 
 const $ = (s,r)=> (r||document).querySelector(s);
 const $$ = (s,r)=> Array.prototype.slice.call((r||document).querySelectorAll(s));
 
-let S = null;
+let RUN = null, tick = null;
 
-/* ================= 工具 ================= */
-function shuffle(a){
-  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
-  return a;
-}
+/* ============ 基础 ============ */
 function show(id){
-  $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id===id); });
+  $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id === id); });
 }
-let toastTimer=null;
-function toast(msg){
-  const t = $("#toast");
-  t.textContent = msg; t.classList.add("on");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1500);
-}
-
-/* ================= 计时 & 最佳成绩 ================= */
-let timerId = null, levelStart = 0;
 function pad2(n){ return (n < 10 ? "0" : "") + n; }
-function fmtTime(ms){
-  const s = Math.max(0, Math.floor(ms / 1000));
+function fmt(ms){
+  var s = Math.max(0, Math.floor(ms / 1000));
   return pad2(Math.floor(s / 60)) + ":" + pad2(s % 60);
 }
-function bestKey(id){ return "huozi.best." + id; }
-function getBest(id){
-  try{ const v = localStorage.getItem(bestKey(id)); return v ? parseInt(v, 10) || 0 : 0; }
-  catch(e){ return 0; }
+var toastTimer = null;
+function toast(msg){
+  var t = $("#toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1600);
 }
-function saveBest(id, ms){ try{ localStorage.setItem(bestKey(id), String(ms)); }catch(e){} }
 
-function startTimer(){
-  stopTimer();
-  levelStart = Date.now();
-  $("#timer").classList.remove("warn");
-  $("#timerVal").textContent = "00:00";
-  timerId = setInterval(function(){
-    const ms = Date.now() - levelStart;
-    $("#timerVal").textContent = fmtTime(ms);
-    $("#timer").classList.toggle("warn", ms > 180000);
-  }, 200);
+/* ============ 计时 ============ */
+function startTicking(){
+  stopTicking();
+  tick = setInterval(function(){
+    if(!RUN) return;
+    $("#hudTotal").textContent = fmt(Date.now() - RUN.totalStart);
+    $("#hudChap").textContent = fmt(Date.now() - RUN.chapStart);
+  }, 250);
 }
-function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
-function elapsedMs(){ return Date.now() - levelStart; }
+function stopTicking(){ if(tick){ clearInterval(tick); tick = null; } }
 
-/* ================= 开始一局 ================= */
-/* 通用开局：给几列文字都行（诗是 4 列 × 5 行，自定义按字数自动排） */
-function startGame(o){
-  const cols = o.lines.length;
-  const need = [];
-  o.lines.forEach(function(line, li){
-    Array.from(line).forEach(function(ch, ci){
-      need.push({ ch:ch, col:cols - li, row:ci+1, el:null });
-    });
+/* ============ 主线流程 ============ */
+function startRun(){
+  RUN = { i:-1, totalStart:Date.now(), chapStart:Date.now(), splits:[], done:false };
+  document.body.classList.add("inrun");
+  $("#hudEra").textContent = "序章";
+  $("#hudTotal").textContent = "00:00";
+  $("#hudChap").textContent = "00:00";
+  startTicking();
+  show("story");
+}
+
+function enterChapter(i){
+  RUN.i = i;
+  RUN.done = false;
+  var c = CHAPTERS[i];
+  RUN.chapStart = Date.now();
+  $("#hudEra").textContent = c.num + " · " + c.era.split(" · ")[0];
+  $("#chapNum").textContent = c.num;
+  $("#chapEra").textContent = c.era;
+  $("#chapTitle").textContent = c.title;
+  $("#chapPlace").textContent = c.place;
+  $("#chapIntro").textContent = c.intro;
+  $("#chapGoal").textContent = c.goal;
+  show("chapter");
+}
+
+function launchChapter(){
+  var c = CHAPTERS[RUN.i];
+  if(c.game === "g1"){ resetCompass(); show("g1"); }
+  else if(c.game === "g2"){ resetPaper(); show("g2"); }
+  else if(c.game === "g3"){ resetPowder(); show("g3"); }
+  else {
+    var f = $("#printFrame");
+    f.src = "print.html?embed=1&t=" + Date.now();
+    show("print");
+  }
+}
+
+function completeChapter(){
+  if(!RUN || RUN.done) return;
+  RUN.done = true;
+  var c = CHAPTERS[RUN.i];
+  RUN.splits.push(Date.now() - RUN.chapStart);
+  $("#doneTitle").textContent = c.title;
+  $("#doneText").textContent = c.done;
+  $("#doneKnow").textContent = c.know;
+  $("#btnNextChap").textContent = (RUN.i >= CHAPTERS.length - 1) ? "回到现在 →" : "时间裂缝开启 →";
+  show("done");
+}
+
+function nextChapter(){
+  if(RUN.i < CHAPTERS.length - 1) enterChapter(RUN.i + 1);
+  else finishRun();
+}
+
+function finishRun(){
+  stopTicking();
+  document.body.classList.remove("inrun");
+  var total = Date.now() - RUN.totalStart;
+  $("#endTotal").textContent = fmt(total);
+  var best = 0;
+  try { best = parseInt(localStorage.getItem("huozi.fourinventions.best") || "0", 10) || 0; } catch(e){}
+  if(!best || total < best){
+    try { localStorage.setItem("huozi.fourinventions.best", String(total)); } catch(e){}
+    $("#endBest").textContent = "新纪录";
+  } else {
+    $("#endBest").textContent = "最佳 " + fmt(best);
+  }
+  var ul = $("#endSplits");
+  ul.innerHTML = "";
+  CHAPTERS.forEach(function(c, i){
+    var li = document.createElement("li");
+    li.textContent = c.title + " " + fmt(RUN.splits[i] || 0);
+    ul.appendChild(li);
   });
-  const rows = o.lines.reduce(function(m, l){ return Math.max(m, Array.from(l).length); }, 1);
-  const decoys = buildDecoys(need, o.decoys || 6);
-
-  S = {
-    kind:o.kind, levelIndex:(o.levelIndex === undefined ? -1 : o.levelIndex), id:o.id || "",
-    title:o.title, sign:o.sign, lines:o.lines, rows:rows, cols:cols,
-    inkNeed:(o.inkNeed || 0.9), finalMs:0,
-    need:need, cursor:0, mistakes:0,
-    phase:"set", inked:{}, inkCount:0,
-    paperIn:false, rub:0, trayChars: shuffle(need.map(function(n){return n.ch;}).concat(decoys))
-  };
-
-  // 印版尺寸随字数变化：竖排行数 = 最长一列，列数 = 行数
-  const slots = $("#slots");
-  slots.style.gridTemplateColumns = "repeat(" + cols + ", var(--cell))";
-  slots.style.gridTemplateRows = "repeat(" + rows + ", var(--cell))";
-
-  $("#poemName").textContent = o.kind === "custom" ? "自刻" : o.title;
-  $("#levelTag").textContent = o.kind === "level"
-    ? ("第 " + (S.levelIndex + 1) + " 关 / 共 " + LEVELS.length + " 关")
-    : "自刻";
-  $("#plateHint").textContent = "印版 · 竖排右起 · 共 " + need.length + " 字";
-  renderPlate();
-  renderTray();
-  resetPaper();
-  $("#brush").style.opacity = 0;
-  setPhase("set");
-  show("work");
-  startTimer();
+  show("ending");
 }
 
-function startLevel(index){
-  const lv = LEVELS[index] || LEVELS[0];
-  startGame({
-    kind:"level", levelIndex:index, id:lv.id, title:lv.title, sign:lv.author,
-    lines:lv.lines, decoys:lv.decoys, inkNeed:lv.inkNeed
-  });
+/* ============ 第一幕：司南 ============ */
+var S1 = { mag:0, lastDir:0, drag:null, phase:"mag" };
+
+function resetCompass(){
+  S1 = { mag:0, lastDir:0, drag:null, phase:"mag", angle:0, needleDrag:false };
+  $("#g1Bar").style.width = "0%";
+  $("#g1Count").textContent = "磁化 0 / 6";
+  $("#g1Hint").textContent = "按住磁石，沿同一个方向来回摩擦铁针";
+  $("#spoon").classList.remove("hide");
+  $("#needle").style.transform = "translate(-50%,-100%) rotate(0deg)";
+  $("#needle").style.cursor = "grab";
 }
 
-/* 自定义：1–8 个字，超过 5 字自动分两列 */
-function startCustom(raw){
-  const chars = Array.from(String(raw || "").replace(/\s+/g, ""));
-  if(!chars.length){ toast("先写几个字"); return; }
-  if(chars.length > 8){ toast("最多 8 个字"); return; }
-  const rows = chars.length <= 5 ? chars.length : 4;
-  const lines = [];
-  for(let i=0;i<chars.length;i+=rows) lines.push(chars.slice(i, i+rows).join(""));
-  startGame({ kind:"custom", title:chars.join(""), sign:"自刻", lines:lines, inkNeed:0.88 });
+function compassMagnetized(delta){
+  if(S1.phase !== "mag") return;
+  if(Math.abs(delta) < 26) return;
+  var dir = delta > 0 ? 1 : -1;
+  S1.mag = (dir === S1.lastDir) ? Math.min(6, S1.mag + 1) : 1;
+  S1.lastDir = dir;
+  $("#g1Bar").style.width = (S1.mag / 6 * 100) + "%";
+  $("#g1Count").textContent = "磁化 " + S1.mag + " / 6";
+  if(S1.mag >= 6) startCalibrate();
 }
 
-function renderPlate(){
-  const slots = $("#slots");
-  slots.innerHTML = "";
-  S.need.forEach(function(n, i){
-    const s = document.createElement("div");
-    s.className = "slot";
-    s.style.gridColumn = n.col;
-    s.style.gridRow = n.row;
-    s.dataset.i = i;
-    const ink = document.createElement("i");
-    ink.className = "ink";
-    s.appendChild(ink);
-    slots.appendChild(s);
-    n.el = s;
-  });
+function startCalibrate(){
+  S1.phase = "cal";
+  $("#spoon").classList.add("hide");
+  S1.angle = 30 + Math.random() * 120;  // 远离正南（180°）
+  $("#needle").style.transform = "translate(-50%,-100%) rotate(" + S1.angle + "deg)";
+  $("#g1Hint").textContent = "针已有磁性——拖动针尖，把它拨到正南";
+  $("#g1Count").textContent = "对准南方的刻度";
+  $("#g1Bar").style.width = "100%";
+  $("#dial").style.cursor = "grab";
 }
 
-function renderTray(){
-  const tray = $("#tray");
-  tray.innerHTML = "";
-  S.trayChars.forEach(function(ch){
-    const b = document.createElement("div");
-    b.className = "block";
-    b.dataset.ch = ch;
-    const sp = document.createElement("span");
-    sp.className = "ch";
-    sp.textContent = ch;
-    b.appendChild(sp);
-    tray.appendChild(b);
-  });
+function dialAngle(e){
+  var r = $("#dial").getBoundingClientRect();
+  var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var a = Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180 / Math.PI;
+  return (a + 360) % 360;
 }
+
+function compassRelease(){
+  if(S1.phase !== "cal") return;
+  S1.needleDrag = false;
+  var diff = Math.abs(((S1.angle - 180 + 540) % 360) - 180);
+  if(diff <= 12) completeChapter();
+  else $("#g1Hint").textContent = diff < 40 ? "快到了，再往" + (S1.angle < 180 ? "顺" : "逆") + "时针拨一点" : "还差得远，继续拨";
+}
+
+$("#spoon").addEventListener("pointerdown", function(e){
+  if(S1.phase !== "mag") return;
+  S1.drag = { x:e.clientX };
+});
+window.addEventListener("pointermove", function(e){
+  if(S1.drag){
+    var dx = e.clientX - S1.drag.x;
+    if(Math.abs(dx) >= 26){
+      S1.drag.x = e.clientX;
+      compassMagnetized(dx);
+    }
+    return;
+  }
+  if(S1.needleDrag){
+    S1.angle = dialAngle(e);
+    $("#needle").style.transform = "translate(-50%,-100%) rotate(" + S1.angle + "deg)";
+  }
+});
+window.addEventListener("pointerup", function(){
+  S1.drag = null;
+  if(S1.needleDrag) compassRelease();
+});
+$("#needle").addEventListener("pointerdown", function(e){
+  if(S1.phase !== "cal") return;
+  S1.needleDrag = true;
+  e.preventDefault();
+});
+
+/* ============ 第二幕：造纸 ============ */
+var S2 = { mash:0, step:"mash", drag:null };
 
 function resetPaper(){
-  const p = $("#paper");
-  p.classList.remove("in","out");
+  S2 = { mash:0, step:"mash", drag:null };
+  $("#g2Mash").textContent = "0 / 12";
+  $("#mortar").classList.remove("mashDone");
+  $("#mesh").style.left = "8%";
+  $("#g2Hint").textContent = "先把树皮麻头放进臼里，捣成纸浆";
+  $("#g2Dry").disabled = true;
+  $("#g2Dry").style.opacity = ".35";
 }
 
-/* ================= 状态与 HUD ================= */
-function stepIndex(){
-  if(S.phase === "set")  return S.cursor === 0 ? 0 : 1;
-  if(S.phase === "ink")  return 2;
-  if(S.phase === "rub")  return S.paperIn ? 4 : 3;
-  return 5;
-}
-function updateHud(){
-  const si = stepIndex();
-  $$("#steps .step").forEach(function(el){
-    const i = +el.dataset.s;
-    el.classList.toggle("done", i < si);
-    el.classList.toggle("active", i === si);
-  });
-
-  const want = $("#want"), tip = $("#tip"), bar = $("#bar"), count = $("#count"), act = $("#act");
-  const total = S.need.length;
-
-  if(S.phase === "set"){
-    const target = S.need[S.cursor];
-    want.style.display = "flex";
-    want.innerHTML = '<span>待检</span><b>' + (target ? target.ch : "—") + "</b>";
-    tip.textContent = "从左侧字盘里找出它的反字 · 同形近字要看清";
-    bar.style.display = "none";
-    count.textContent = S.cursor + " / " + total;
-    act.style.display = "none";
-  } else if(S.phase === "ink"){
-    const pct = Math.round(S.inkCount/total*100);
-    want.style.display = "none";
-    tip.textContent = "按住鼠标或手指，把整块印版刷满墨";
-    bar.style.display = "block";
-    bar.firstElementChild.style.width = pct + "%";
-    count.textContent = "墨量 " + pct + "%";
-    if(pct >= Math.round(S.inkNeed * 100)){ act.style.display = "inline-block"; act.textContent = "覆 纸"; act.disabled = false; }
-    else { act.style.display = "none"; }
-  } else if(S.phase === "rub" && !S.paperIn){
-    want.style.display = "none";
-    tip.textContent = "覆纸 · 纸要压平，四角对齐";
-    bar.style.display = "none";
-    count.textContent = "已上墨";
-    act.style.display = "inline-block"; act.textContent = "覆 纸"; act.disabled = false;
-  } else if(S.phase === "rub" && S.paperIn){
-    const pct = Math.round(S.rub);
-    want.style.display = "none";
-    tip.textContent = "用鬃刷在纸背来回匀力拓印";
-    bar.style.display = "block";
-    bar.firstElementChild.style.width = pct + "%";
-    count.textContent = "拓印 " + pct + "%";
-    if(pct >= 100){ act.style.display = "inline-block"; act.textContent = "揭 纸"; act.disabled = false; }
-    else act.style.display = "none";
-  }
-  $("#trayCount").textContent = S.phase === "set"
-    ? "待检 " + (total - S.cursor) + " 字 · 共 " + S.trayChars.length + " 枚"
-    : "字盘已闭";
-}
-
-function setPhase(p){
-  S.phase = p;
-  document.body.dataset.phase = p;
-  const plate = $("#plate");
-  plate.classList.toggle("inkmode", p === "ink");
-  updateHud();
-}
-
-/* ================= 检字 / 排版 ================= */
-$("#tray").addEventListener("click", function(e){
-  const b = e.target.closest(".block");
-  if(!b || b.classList.contains("used") || S.phase !== "set") return;
-  pick(b);
-});
-
-function pick(block){
-  const target = S.need[S.cursor];
-  if(!target) return;
-  if(block.dataset.ch === target.ch){
-    block.classList.add("used");
-    placeAt(S.cursor);
-    S.cursor++;
-    if(S.cursor >= S.need.length){
-      updateHud();
-      setTimeout(function(){ setPhase("ink"); toast("排版完成 · 上墨"); }, 420);
-    } else {
-      updateHud();
-    }
-  } else {
-    S.mistakes++;
-    block.classList.add("wrong");
-    setTimeout(function(){ block.classList.remove("wrong"); }, 400);
-    toast("形近但不是这个字");
-  }
-}
-
-function placeAt(i){
-  const n = S.need[i];
-  if(!n || !n.el) return;   // 越界保护
-  n.el.classList.add("filled");
-  const g = document.createElement("span");
-  g.className = "gch";
-  g.textContent = n.ch;
-  n.el.appendChild(g);
-}
-
-/* ================= 刷墨 ================= */
-const plate = $("#plate");
-const brush = $("#brush");
-
-plate.addEventListener("pointermove", function(e){
-  if(S.phase !== "ink") return;
-  const r = plate.getBoundingClientRect();
-  brush.style.left = (e.clientX - r.left) + "px";
-  brush.style.top  = (e.clientY - r.top)  + "px";
-  brush.style.opacity = 1;
-
-  const el = document.elementFromPoint(e.clientX, e.clientY);
-  const slot = el && el.closest ? el.closest(".slot") : null;
-  if(!slot || !plate.contains(slot)) return;
-  const i = slot.dataset.i;
-  if(S.inked[i]) return;
-  S.inked[i] = true;
-  S.inkCount++;
-  slot.classList.add("inked");
-  const ink = slot.querySelector(".ink");
-  ink.style.opacity = (0.88 + Math.random()*0.12).toFixed(2);
-  updateHud();
-});
-plate.addEventListener("pointerleave", function(){ brush.style.opacity = 0; });
-
-/* ================= 覆纸 / 拓印 ================= */
-const paper = $("#paper");
-let lastPt = null;
-
-function applyPaper(){
-  S.paperIn = true;
-  paper.classList.add("in");
-  setPhase("rub");   // 关键：进入拓印阶段，否则按钮会一直停在“覆纸”
-  toast("覆纸 · 用鬃刷匀力拓印");
-}
-paper.addEventListener("pointerenter", function(){ lastPt = null; });
-paper.addEventListener("pointerdown", function(e){ lastPt = {x:e.clientX, y:e.clientY}; });
-
-paper.addEventListener("pointermove", function(e){
-  if(S.phase !== "rub" || !S.paperIn || S.rub >= 100) return;
-  if(!lastPt){ lastPt = {x:e.clientX, y:e.clientY}; return; }
-  const d = Math.hypot(e.clientX-lastPt.x, e.clientY-lastPt.y);
-  lastPt = {x:e.clientX, y:e.clientY};
-  S.rub = Math.min(100, S.rub + d*0.34);
-  updateHud();
-  if(S.rub >= 100){
-    paper.style.cursor = "grab";
-    toast("拓印完成 · 可以揭纸了");
+$("#mortar").addEventListener("click", function(){
+  if(S2.step !== "mash") return;
+  S2.mash++;
+  $("#g2Mash").textContent = S2.mash + " / 12";
+  if(S2.mash >= 12){
+    S2.step = "dip";
+    $("#mortar").classList.add("mashDone");
+    $("#g2Hint").textContent = "浆好了——把竹帘从池子左边，匀速拖到右边";
   }
 });
 
-function reveal(){
-  S.phase = "reveal";
-  stopTimer();
-  S.finalMs = elapsedMs();
-  paper.classList.add("out");
-  setTimeout(function(){ renderResult(); show("result"); }, 780);
+function paperReset(msg){
+  S2.step = "dip";
+  S2.drag = null;
+  $("#mesh").style.left = "8%";
+  $("#vat").classList.remove("drag");
+  $("#g2Hint").textContent = msg;
 }
 
-/* ================= 按钮 ================= */
-$("#act").addEventListener("click", function(){
-  if(S.phase === "ink" && S.inkCount/S.need.length >= S.inkNeed - 1e-9) applyPaper();
-  else if(S.phase === "rub" && S.paperIn && S.rub >= 100) reveal();
-  else if(S.phase === "rub" && !S.paperIn) applyPaper();
+$("#vat").addEventListener("pointerdown", function(e){
+  if(S2.step !== "dip") return;
+  var r = $("#vat").getBoundingClientRect();
+  S2.drag = { x0:e.clientX, y0:e.clientY, t0:Date.now(), rect:r };
+  $("#vat").classList.add("drag");
+});
+window.addEventListener("pointermove", function(e){
+  if(!S2.drag) return;
+  var r = S2.drag.rect;
+  var pct = Math.max(4, Math.min(78, (e.clientX - r.left) / r.width * 100));
+  $("#mesh").style.left = pct + "%";
+});
+window.addEventListener("pointerup", function(e){
+  if(!S2.drag) return;
+  var d = S2.drag; S2.drag = null;
+  var r = d.rect;
+  var dx = e.clientX - d.x0, dy = Math.abs(e.clientY - d.y0), dt = Date.now() - d.t0;
+  $("#vat").classList.remove("drag");
+  if(dx < r.width * 0.5){ paperReset("拖得太短了，纸挂不满，再来一次"); return; }
+  if(dy > 90){ paperReset("手歪了，纸厚薄不匀，再来一次"); return; }
+  if(dt < 700){ paperReset("太快了，浆没挂住，再来一次"); return; }
+  S2.step = "dry";
+  $("#g2Hint").textContent = "纸抄好了——压榨、晾干";
+  $("#g2Dry").disabled = false;
+  $("#g2Dry").style.opacity = "1";
 });
 
-/* ================= 成印 ================= */
-function renderResult(){
-  const pc = $("#pcard");
-  pc.innerHTML = "";
-  const grid = document.createElement("div");
-  grid.className = "pgrid";
-  S.lines.forEach(function(line){
-    const col = document.createElement("div");
-    col.className = "pcol";
-    Array.from(line).forEach(function(ch){
-      const sp = document.createElement("div");
-      sp.className = "pchar";
-      sp.textContent = ch;
-      col.appendChild(sp);
-    });
-    grid.appendChild(col);
-  });
-  const seal = document.createElement("div");
-  seal.className = "pseal";
-  seal.textContent = "活字";
-  const note = document.createElement("div");
-  note.className = "pnote";
-  note.textContent = S.title + " · " + S.sign;
-  pc.appendChild(grid);
-  pc.appendChild(seal);
-  pc.appendChild(note);
-  pc.classList.toggle("short", S.rows <= 2);
+$("#g2Dry").addEventListener("click", function(){
+  if(S2.step !== "dry") return;
+  this.disabled = true;
+  $("#g2Hint").textContent = "压榨、晾晒中……";
+  setTimeout(function(){ completeChapter(); }, 1100);
+});
 
-  $("#rsub").textContent = (S.kind === "custom" ? "「" + S.title + "」" : "《" + S.title + "》")
-    + " · " + S.need.length + " 字 · 一张纸";
-  $("#rlast").innerHTML = S.kind === "custom"
-    ? "活字可拆——印完把字拆回字盘，下次还能排新句，这正是活字胜过雕版的地方。"
-    : "二十个字——宋代一个熟练印工，一天也只能印几十张纸。";
+/* ============ 第三幕：火药 ============ */
+var S3 = { grind:0, fired:false };
 
-  // 计时成绩
-  if(S.kind === "level"){
-    const prev = getBest(S.id);
-    const isNew = !prev || S.finalMs < prev;
-    if(isNew) saveBest(S.id, S.finalMs);
-    $("#rtime").innerHTML = "用时 <b>" + fmtTime(S.finalMs) + "</b> · 错检 <b>" + S.mistakes
-      + "</b> 次 · 本关最佳 <b>" + fmtTime(isNew ? S.finalMs : prev) + "</b>"
-      + (isNew ? ' · <i class="newrec">新纪录</i>' : "");
-  } else {
-    $("#rtime").innerHTML = "用时 <b>" + fmtTime(S.finalMs) + "</b> · 错检 <b>"
-      + S.mistakes + "</b> 次 · 自刻不计排名";
-  }
-  // 下一关按钮
-  $("#next").style.display = (S.kind === "level" && S.levelIndex < LEVELS.length - 1)
-    ? "inline-block" : "none";
+function resetPowder(){
+  S3 = { grind:0, fired:false };
+  $("#salt").value = 60; $("#sulf").value = 20; $("#char").value = 20;
+  $("#saltV").textContent = "60"; $("#sulfV").textContent = "20"; $("#charV").textContent = "20";
+  $("#grindCount").textContent = "0/6";
+  $("#btnFire").disabled = true;
+  $("#g3Hint").textContent = "墙上写着：硝七成半，磺一成，炭一成半。先配比，再研磨";
+  powderTotal();
 }
 
-$("#again").addEventListener("click", function(){
-  if(S.kind === "custom") startCustom(S.title);
-  else startLevel(S.levelIndex);
-});
-$("#next").addEventListener("click", function(){
-  if(S.kind === "level" && S.levelIndex < LEVELS.length - 1) startLevel(S.levelIndex + 1);
-});
-$("#home").addEventListener("click", function(){
-  stopTimer();
-  renderLevels();
-  show("cover");
-});
-
-/* ================= 下载 ================= */
-$("#dl").addEventListener("click", function(){
-  const lines = S.lines, rows = S.rows, cols = S.cols;
-  const W = 900, H = 1200, sc = 2;
-  const cv = document.createElement("canvas");
-  cv.width = W*sc; cv.height = H*sc;
-  const x = cv.getContext("2d");
-  x.scale(sc, sc);
-
-  const g = x.createRadialGradient(W*0.3, H*0.12, 60, W*0.5, H*0.5, W*0.9);
-  g.addColorStop(0, "#fffdf6"); g.addColorStop(0.6, "#f5eddb"); g.addColorStop(1, "#e7dabd");
-  x.fillStyle = g; x.fillRect(0,0,W,H);
-
-  for(let i=0;i<26000;i++){
-    x.fillStyle = "rgba(90,70,40," + (Math.random()*0.05).toFixed(3) + ")";
-    x.fillRect(Math.random()*W, Math.random()*H, 1.4, 1.4);
-  }
-  x.strokeStyle = "rgba(120,95,60,.28)"; x.lineWidth = 1;
-  x.strokeRect(38,38,W-76,H-76);
-
-  const size = rows <= 2 ? 116 : 78;
-  const gap = size + 38;
-  const rowStep = rows <= 2 ? 140 : 96;
-  const startX = W/2 + (cols-1)*gap/2;
-  const startY = H*0.5 - (rows-1)*rowStep/2;
-  lines.forEach(function(line, li){
-    const cx = startX - li*gap;
-    Array.from(line).forEach(function(ch, ci){
-      x.save();
-      x.translate(cx + (Math.random()-0.5)*1.6, startY + ci*rowStep + (Math.random()-0.5)*1.6);
-      x.rotate((Math.random()-0.5)*0.012);
-      x.font = "600 " + size + "px KaiTi, STKaiti, serif";
-      x.textAlign = "center"; x.textBaseline = "middle";
-      x.fillStyle = "rgba(20,17,14,.93)";
-      x.fillText(ch, 0, 0);
-      x.restore();
-    });
-  });
-
-  x.fillStyle = "#a63a2e";
-  x.fillRect(120, H-210, 96, 96);
-  x.fillStyle = "#fdf6ea";
-  x.font = "600 30px KaiTi, serif";
-  x.textAlign = "center"; x.textBaseline = "middle";
-  x.fillText("活", 168, H-186);
-  x.fillText("字", 168, H-146);
-
-  x.fillStyle = "#6b5a45";
-  x.font = "22px KaiTi, serif";
-  x.textAlign = "left"; x.textBaseline = "alphabetic";
-  x.fillText(S.title + " · " + S.sign + " · 活字印本", 250, H-150);
-  x.fillText("以胶泥刻字，火烧令坚 ——《梦溪笔谈》", 120, H-90);
-
-  const a = document.createElement("a");
-  a.download = "活字印本_" + S.title + ".png";
-  a.href = cv.toDataURL("image/png");
-  a.click();
-  toast("已保存为图片");
-});
-
-/* ================= 封面关卡 ================= */
-function renderLevels(){
-  const box = $("#levelList");
-  if(!box) return;
-  box.innerHTML = "";
-  LEVELS.forEach(function(lv, i){
-    const b = document.createElement("button");
-    b.className = "pick";
-    b.dataset.level = i;
-    const t = document.createElement("b"); t.textContent = lv.title;
-    const sp = document.createElement("span"); sp.textContent = lv.author + " · 五言绝句";
-    const em = document.createElement("em");
-    const best = getBest(lv.id);
-    em.innerHTML = "第 " + (i + 1) + " 关" + (best ? " · <i>最佳 " + fmtTime(best) + "</i>" : "");
-    b.appendChild(t); b.appendChild(sp); b.appendChild(em);
-    b.addEventListener("click", function(){ startLevel(i); });
-    box.appendChild(b);
-  });
+function powderTotal(){
+  var a = +$("#salt").value, b = +$("#sulf").value, c = +$("#char").value;
+  $("#saltV").textContent = a; $("#sulfV").textContent = b; $("#charV").textContent = c;
+  $("#mixTotalV").textContent = a + b + c;
+  $("#mixTotal").classList.toggle("bad", Math.abs(a + b + c - 100) > 2);
 }
-renderLevels();
 
-$("#customStart").addEventListener("click", function(){
-  startCustom($("#customInput").value);
-});
-$("#customInput").addEventListener("keydown", function(e){
-  if(e.key === "Enter"){
-    e.preventDefault();
-    startCustom($("#customInput").value);
+$("#salt").addEventListener("input", powderTotal);
+$("#sulf").addEventListener("input", powderTotal);
+$("#char").addEventListener("input", powderTotal);
+
+$("#btnGrind").addEventListener("click", function(){
+  if(S3.grind >= 6) return;
+  S3.grind++;
+  $("#grindCount").textContent = S3.grind + "/6";
+  if(S3.grind >= 6){
+    $("#btnFire").disabled = false;
+    $("#g3Hint").textContent = "研得很细——点火试试";
   }
 });
 
-/* ================= 出错提示（方便现场排查） ================= */
-window.addEventListener("error", function(ev){
-  const e = $("#err");
-  e.style.display = "block";
-  e.textContent = "脚本错误：" + ev.message + " @ " + ev.lineno;
+$("#btnFire").addEventListener("click", function(){
+  if(S3.fired) return;
+  var a = +$("#salt").value, b = +$("#sulf").value, c = +$("#char").value;
+  var ok = Math.abs(a - 75) <= 3 && Math.abs(b - 10) <= 3 && Math.abs(c - 15) <= 3 && Math.abs(a + b + c - 100) <= 2;
+  if(!ok){ toast("只冒了一阵烟——配比不对"); return; }
+  S3.fired = true;
+  $("#btnFire").disabled = true;
+  $("#g3Hint").textContent = "一点火星……着了！";
+  var box = $("#g3");
+  box.classList.add("flash");
+  setTimeout(function(){ box.classList.remove("flash"); }, 600);
+  setTimeout(function(){ completeChapter(); }, 1000);
 });
 
-/* ================= 调试入口 ?step=1..5（截图自检用） ================= */
-document.addEventListener("DOMContentLoaded", function(){
-  const q = new URLSearchParams(location.search);
-  const step = q.get("step");
-  const custom = q.get("custom");
-  const level = q.get("level");
-  if(!step && !custom && !level) return;
-  if(custom) startCustom(custom);
-  else startLevel(Math.max(0, Math.min(LEVELS.length - 1, (parseInt(level || "1", 10) || 1) - 1)));
-  const n = +(step || 1);
-  const fillTo = Math.min(S.need.length, n >= 3 ? S.need.length : (n === 2 ? 7 : 0));
-  for(let i=0;i<fillTo;i++) placeAt(i);
-  S.cursor = fillTo;
-  if(n >= 3){
-    setPhase("ink");
-    S.need.forEach(function(nd, i){
-      nd.el.classList.add("inked");
-      nd.el.querySelector(".ink").style.opacity = (0.88+Math.random()*0.12).toFixed(2);
-      S.inked[i] = true; S.inkCount++;
-    });
-    updateHud();
-  }
-  if(n >= 4){ applyPaper(); S.rub = 62; updateHud(); }
-  if(n >= 5){ S.finalMs = S.finalMs || 83000; renderResult(); show("result"); }
+/* ============ 第四章：印刷（iframe 回传） ============ */
+window.addEventListener("message", function(e){
+  if(!e.data || e.data.type !== "huozi-print-done") return;
+  if(RUN && RUN.i === CHAPTERS.length - 1) completeChapter();
 });
+
+/* ============ 绑定 ============ */
+$("#btnStart").addEventListener("click", startRun);
+$("#btnStoryNext").addEventListener("click", function(){ enterChapter(0); });
+$("#btnChapStart").addEventListener("click", launchChapter);
+$("#btnNextChap").addEventListener("click", nextChapter);
+$("#btnAgain").addEventListener("click", function(){ startRun(); });
+$("#btnFree").addEventListener("click", function(){ location.href = "print.html"; });
+
+/* 调试/演示入口：?ch=2 直接进第二幕 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  if(q.get("end")){
+    startRun();
+    RUN.i = 3; RUN.chapStart = Date.now();
+    RUN.splits = [42000, 51000, 38000, 90000];
+    finishRun();
+    return;
+  }
+  var ch = q.get("ch");
+  if(ch){
+    startRun();
+    var i = Math.max(0, Math.min(CHAPTERS.length - 1, (parseInt(ch, 10) || 1) - 1));
+    enterChapter(i);
+    if(q.get("go")) launchChapter();
+  }
+  if(q.get("win")){
+    setTimeout(completeChapter, 300);
+  }
+})();
+
+/* 测试钩子（不影响使用） */
+window.__story = {
+  chapters: CHAPTERS,
+  startRun: startRun,
+  enterChapter: enterChapter,
+  launchChapter: launchChapter,
+  completeChapter: completeChapter,
+  nextChapter: nextChapter,
+  finishRun: finishRun,
+  get run(){ return RUN; }
+};
 
 })();
 </script>
