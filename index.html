@@ -226,6 +226,19 @@ body.inrun .hud{opacity:1}
   .lab{grid-template-columns:1fr}
   .mortar{padding:22px 0}
 }
+
+/* ---------- 尾声：世界改变 ---------- */
+#ending.active{justify-content:flex-start;padding:clamp(16px,3vh,40px) 0}
+#ending .endBox{width:min(1000px,94vw);text-align:center;padding:clamp(14px,2.2vh,26px)}
+.impactGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 14px;text-align:left}
+.impact{border:1px solid var(--line);background:rgba(255,253,246,.62);padding:13px 14px 12px}
+.impYear{font-size:11px;letter-spacing:.14em;color:var(--seal)}
+.impName{font-size:16px;letter-spacing:.18em;margin:5px 0 8px;font-weight:600}
+.impact p{margin:0;font-size:12px;line-height:1.8;color:#5d4f40}
+.nowRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:0 0 16px;font-size:12px;color:#7a6852;letter-spacing:.05em}
+.nowLabel{letter-spacing:.2em;color:var(--seal);margin-right:4px}
+.nowChip{border:1px solid var(--line);border-radius:99px;padding:3px 11px;background:rgba(255,253,246,.5)}
+@media (max-width:860px){.impactGrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -295,7 +308,7 @@ body.inrun .hud{opacity:1}
     <div class="gameBox">
       <div class="gTop"><span class="gNum">第一幕 · 战国</span><span>司南</span></div>
       <h2 class="gTitle">司 南</h2>
-      <p class="gHint" id="g1Hint">老工匠只知道「磁石能吸铁」。试出让它指南的办法——错了不罚，记下来就行。</p>
+      <p class="gHint" id="g1Hint">老工匠说磁石能吸铁。先认一认：桌上四样东西，哪样能被吸住？</p>
       <div class="lab">
         <div class="labMain">
           <div class="dialMini">
@@ -304,20 +317,35 @@ body.inrun .hud{opacity:1}
               <div class="needle2" id="needle2"></div>
             </div>
           </div>
-          <div class="stepLine">① 铁针怎么处理？</div>
-          <div class="chipRow" id="g1Treat">
-            <div class="chip" data-v="none">原样放着</div>
-            <div class="chip" data-v="rub">磁石同向摩擦</div>
-            <div class="chip" data-v="wipe">磁石来回乱蹭</div>
+
+          <div id="g1StageA">
+            <div class="stepLine">① 磁石能吸住什么？</div>
+            <div class="chipRow" id="g1Mats">
+              <div class="chip" data-v="iron">铁针</div>
+              <div class="chip" data-v="copper">铜针</div>
+              <div class="chip" data-v="wood">木签</div>
+              <div class="chip" data-v="stone">陶片</div>
+            </div>
+            <div class="gBtnRow"><button class="btn" id="g1TestMat">用磁石试 一 试</button></div>
+            <div class="result" id="g1MatResult">还没有试过。</div>
           </div>
-          <div class="stepLine">② 放在哪里？</div>
-          <div class="chipRow" id="g1Place">
-            <div class="chip" data-v="table">桌面上</div>
-            <div class="chip" data-v="water">水碗里浮着</div>
-            <div class="chip" data-v="thread">丝线吊起来</div>
+
+          <div id="g1StageB" style="display:none">
+            <div class="stepLine">② 铁针怎么处理？</div>
+            <div class="chipRow" id="g1Treat">
+              <div class="chip" data-v="none">原样放着</div>
+              <div class="chip" data-v="rub">磁石同向摩擦</div>
+              <div class="chip" data-v="wipe">磁石来回乱蹭</div>
+            </div>
+            <div class="stepLine">③ 放在哪里？</div>
+            <div class="chipRow" id="g1Place">
+              <div class="chip" data-v="table">桌面上</div>
+              <div class="chip" data-v="water">水碗里浮着</div>
+              <div class="chip" data-v="thread">丝线吊起来</div>
+            </div>
+            <div class="gBtnRow"><button class="btn" id="g1Run">试 一 试</button></div>
+            <div class="result" id="g1Result">还没有试过。</div>
           </div>
-          <div class="gBtnRow"><button class="btn" id="g1Run">试 一 试</button></div>
-          <div class="result" id="g1Result">还没有试过。</div>
         </div>
         <aside class="logBox"><h4>实 验 记 录</h4><ul id="g1Log"></ul></aside>
       </div>
@@ -329,7 +357,7 @@ body.inrun .hud{opacity:1}
     <div class="gameBox">
       <div class="gTop"><span class="gNum">第二幕 · 东汉</span><span>蔡侯纸</span></div>
       <h2 class="gTitle">蔡 侯 纸</h2>
-      <p class="gHint" id="g2Hint">蔡伦说：「要又轻，又能写字。」原料和制法都能换，抄一张看看成色。</p>
+      <p class="gHint" id="g2Hint">蔡伦说：「要又轻，又能写字。」原料、制法和抄法都能换，抄一张看看成色。</p>
       <div class="lab">
         <div class="labMain">
           <div class="stepLine">① 用什么原料？</div>
@@ -345,6 +373,12 @@ body.inrun .hud{opacity:1}
             <div class="chip" data-v="lime">石灰水沤七天</div>
             <div class="chip" data-v="water">清水泡一夜</div>
             <div class="chip" data-v="none">不处理直接捣</div>
+          </div>
+          <div class="stepLine">③ 怎么抄？</div>
+          <div class="chipRow" id="g2Hand">
+            <div class="chip" data-v="steady">匀速平抄</div>
+            <div class="chip" data-v="fast">急着快抄</div>
+            <div class="chip" data-v="slow">手抖停停走走</div>
           </div>
           <div class="gBtnRow"><button class="btn" id="g2Run">抄 一 张</button></div>
           <div class="result" id="g2Result">还没有抄过。</div>
@@ -384,7 +418,12 @@ body.inrun .hud{opacity:1}
       <div id="g3Ratio" style="display:none">
         <div class="lab">
           <div class="labMain">
-            <div class="stepLine">② 三味药都找对了。现在调比例（合计要 100），多试几次</div>
+            <div class="stepLine">② 药粉磨到多细？</div>
+            <div class="chipRow" id="g3Grind">
+              <div class="chip" data-v="coarse">粗砂粒</div>
+              <div class="chip" data-v="fine">细粉末</div>
+            </div>
+            <div class="stepLine">③ 三味药的比例（合计 100），多试几次</div>
             <div class="mix">
               <label>硝石 <input type="range" id="salt" min="0" max="100" value="60"><b id="saltV">60</b></label>
               <label>硫磺 <input type="range" id="sulf" min="0" max="100" value="20"><b id="sulfV">20</b></label>
@@ -421,6 +460,17 @@ body.inrun .hud{opacity:1}
           <div class="gBtnRow"><button class="btn" id="g4Test">试 印 一 个 字</button></div>
           <div class="result" id="g4Result">还没有试过。</div>
           <div class="gBtnRow" id="g4FireRow" style="display:none"><button class="btn" id="g4Fire">入 火 烧 硬</button></div>
+
+          <div id="g4FireStage" style="display:none">
+            <div class="stepLine">② 用什么火候？</div>
+            <div class="chipRow" id="g4FireLevel">
+              <div class="chip" data-v="low">文火慢烧</div>
+              <div class="chip" data-v="mid">中火烧透</div>
+              <div class="chip" data-v="high">猛火急烧</div>
+            </div>
+            <div class="gBtnRow"><button class="btn" id="g4FireRun">烧 制</button></div>
+          </div>
+
           <div class="gBtnRow" id="g4GoRow" style="display:none"><button class="btn" id="g4Go">去 印 一 页 诗 →</button></div>
         </div>
         <aside class="logBox"><h4>试 印 记 录</h4><ul id="g4Log"></ul></aside>
@@ -438,13 +488,39 @@ body.inrun .hud{opacity:1}
     <div class="endBox">
       <div class="endKicker">2026 · 市图书馆 · 你回来了</div>
       <h1>四件东西，改写了世界</h1>
-      <p class="endText">铜钱还在你手心里。你翻开那本线装书——纸上多了一行字：「你已见过它们出生的样子。」</p>
-      <div class="endGrid">
-        <div class="endCard"><b>造纸术</b><span>105 年 · 蔡伦</span></div>
-        <div class="endCard"><b>印刷术</b><span>1041 年 · 毕昇</span></div>
-        <div class="endCard"><b>火药</b><span>808 年 · 丹房</span></div>
-        <div class="endCard"><b>指南针</b><span>前 4 世纪 · 司南</span></div>
+      <p class="endText">铜钱还在你手心里。你翻开那本线装书——书页上的字，用的是你刚刚亲手造出来的东西。</p>
+
+      <div class="impactGrid">
+        <div class="impact">
+          <div class="impYear">前 4 世纪</div>
+          <div class="impName">指南针</div>
+          <p>船第一次敢离开海岸。世界地图从「沿海一条线」变成一整个球。</p>
+        </div>
+        <div class="impact">
+          <div class="impYear">105 年</div>
+          <div class="impName">造纸术</div>
+          <p>知识第一次便宜到普通人也能拥有一本书。此前，一部《论语》要几车竹简。</p>
+        </div>
+        <div class="impact">
+          <div class="impYear">808 年</div>
+          <div class="impName">火药</div>
+          <p>从丹房炸到战场，又炸开矿山和烟花。旧城墙挡不住它。</p>
+        </div>
+        <div class="impact">
+          <div class="impYear">1041 年</div>
+          <div class="impName">活字印刷</div>
+          <p>一本书变成一千本。四百年后印刷术传到欧洲，思想开始批量复制。</p>
+        </div>
       </div>
+
+      <div class="nowRow">
+        <span class="nowLabel">今天，它们还在</span>
+        <span class="nowChip">纸 → 屏幕与纸张</span>
+        <span class="nowChip">印刷 → 光刻机与打印</span>
+        <span class="nowChip">火药 → 固体燃料与烟花</span>
+        <span class="nowChip">指南针 → GPS 与陀螺仪</span>
+      </div>
+
       <div class="endStats">总用时 <b id="endTotal">00:00</b><span id="endBest"></span></div>
       <ul class="endSplits" id="endSplits"></ul>
       <div class="endBtns">
@@ -454,6 +530,8 @@ body.inrun .hud{opacity:1}
       <div class="endFoot">文化遗产创意表达 · 小组作品</div>
     </div>
   </section>
+
+
 
 </main>
 
@@ -468,30 +546,30 @@ const CHAPTERS = [
   {
     game:"g1", num:"第一幕", era:"战国 · 约公元前四世纪", place:"楚国 · 山间工坊",
     title:"司南", goal:"试出让它指南的办法",
-    intro:"你落在一片竹林里。老工匠正对着一块铜盘发愁：「山里的路都一个样，进了林子就分不清南北。」他手里有一块磁石，和一根缝衣针。",
+    intro:"你落在一片竹林里。老工匠正对着一块铜盘发愁：「山里的路都一个样，进了林子就分不清南北。」他手里有一块磁石，和一根缝衣针。他还不知道，这东西以后会让船敢离开海岸线。",
     done:"针尖稳稳指向南方。老工匠愣了很久，把铜盘揣进怀里——后来，人们叫它「司南」。",
-    know:"司南是最早的指向工具。北宋时，人们把磁化的铁针装上罗盘，航海的人第一次敢离开海岸线。"
+    know:"司南后来长成了罗盘。北宋的船上开始装指南针，航海的人第一次敢在看不见岸的海上走远——世界地图从此被连起来。"
   },
   {
     game:"g2", num:"第二幕", era:"东汉 · 元兴元年（105 年）", place:"洛阳 · 尚方令作坊",
     title:"蔡侯纸", goal:"试出能写字的一张纸",
-    intro:"你在洛阳的官署后院醒来。一个叫蔡伦的中常侍正对着一堆树皮、麻头和破渔网皱眉：「缣帛太贵，竹简太重。若有一物，又轻又能写……」",
+    intro:"你在洛阳的官署后院醒来。一个叫蔡伦的中常侍正对着一堆树皮、麻头和破渔网皱眉：「缣帛太贵，竹简太重。若有一物，又轻又能写……」他不知道，纸以后会让普通人也能拥有一本书。",
     done:"一张湿润的纸从竹帘上揭下来，晾在绳上。蔡伦把纸举向太阳：「就叫它纸。」",
-    know:"蔡伦用树皮、麻头、破布、旧渔网造纸，成本降到普通人用得起。此后一千年，纸一直是知识的容器。"
+    know:"纸把知识的成本压到普通人也能负担。在纸之前，一部书要几车竹简；在纸之后，抄书成了一门生意，读书人第一次能自己藏书。"
   },
   {
     game:"g3", num:"第三幕", era:"唐 · 元和三年（808 年）", place:"嵩山 · 炼丹房",
     title:"火药", goal:"试出哪几味药放在一起会燃，再调准比例",
-    intro:"嵩山的丹房里，炉火烧了一夜。老道士说他要炼长生药，可罐底每次都是一层黑灰，有时还会「轰」地窜起火苗。他抓起笔，把配比写在墙上。",
+    intro:"嵩山的丹房里，炉火烧了一夜。老道士说他要炼长生药，可罐底每次都是一层黑灰，有时还会「轰」地窜起火苗。他抓起笔，把配比写在墙上。他更不知道，这声「轰」以后会炸开旧城墙。",
     done:"「轰」的一声，火苗窜起半人高。老道士看着烧焦的眉毛哈哈大笑——长生没炼成，倒炼出了别的东西。",
-    know:"火药本是炼丹的副产物，「一硝二磺三木炭」是古人的配比。它后来改变了战争，也改变了世界。"
+    know:"火药从丹房流向战场、矿山和节庆。它改变了战争，也改变了世界的权力格局——城墙挡不住它，旧秩序也挡不住。"
   },
   {
     game:"g4", num:"第四幕", era:"北宋 · 庆历年间（1041–1048 年）", place:"杭州 · 书坊",
     title:"活字", goal:"试出刻活字的材料，再印一页诗",
-    intro:"书坊里堆满雕版，一块版只能印一本书。毕昇想用「一字一印」，可木字一沾墨就胀，铜字又太沉。他和你说：「你帮我试试，用什么材料刻最好。」",
+    intro:"书坊里堆满雕版，一块版只能印一本书。毕昇想用「一字一印」，可木字一沾墨就胀，铜字又太沉。他和你说：「你帮我试试，用什么材料刻最好。」你们都不知道，这些泥字以后会把一本书变成一千本。",
     done:"一张带着墨香的纸从版上揭起。毕昇把二十个字一枚枚拆回盘里——下一本书，它们还能再用。",
-    know:"毕昇的胶泥活字，是世界上最早的活字印刷之一。一版可拆、可重排，知识从此可以批量复制。"
+    know:"活字让书可以批量复制。四百年后，印刷术传到欧洲，思想和科学开始成倍传播——一本书变成一千本，一个想法变成一千个。"
   }
 ];
 
@@ -624,24 +702,46 @@ function onChips(containerSel, cb){
   });
 }
 
-/* ============ 第一幕：司南（试出指南的办法） ============ */
-var G1 = { treat:"", place:"", tries:0, done:false };
+/* ============ 第一幕：司南（先认材料，再试指南） ============ */
+var G1 = { phase:"mat", mat:"", treat:"", place:"", tries:0, done:false };
+var MAT1 = { iron:"铁针", copper:"铜针", wood:"木签", stone:"陶片" };
 var N1 = { none:"原样放着", rub:"磁石同向摩擦", wipe:"磁石来回乱蹭" };
 var P1 = { table:"桌面上", water:"水碗里浮着", thread:"丝线吊起来" };
 
 function resetCompass(){
-  G1 = { treat:"", place:"", tries:0, done:false };
-  chipsClear("#g1Treat"); chipsClear("#g1Place");
-  $("#g1Log").innerHTML = "";
+  G1 = { phase:"mat", mat:"", treat:"", place:"", tries:0, done:false };
+  chipsClear("#g1Mats"); chipsClear("#g1Treat"); chipsClear("#g1Place");
+  $("#g1StageA").style.display = "block";
+  $("#g1StageB").style.display = "none";
+  $("#g1MatResult").textContent = "还没有试过。";
   $("#g1Result").textContent = "还没有试过。";
+  $("#g1Log").innerHTML = "";
+  $("#g1Hint").textContent = "老工匠说磁石能吸铁。先认一认：桌上四样东西，哪样能被吸住？";
   $("#needle2").style.transform = "translate(-50%,-100%) rotate(0deg)";
-  $("#g1Hint").textContent = "老工匠只知道「磁石能吸铁」。试出让它指南的办法——错了不罚，记下来就行。";
 }
+onChips("#g1Mats", function(v){ G1.mat = v; });
 onChips("#g1Treat", function(v){ G1.treat = v; });
 onChips("#g1Place", function(v){ G1.place = v; });
 
+$("#g1TestMat").addEventListener("click", function(){
+  if(G1.phase !== "mat") return;
+  if(!G1.mat){ toast("先选一样东西"); return; }
+  G1.tries++;
+  var ok = (G1.mat === "iron");
+  $("#g1MatResult").textContent = ok
+    ? "磁石刚凑近，铁针「啪」地跳了起来——只有铁吃这一套。"
+    : "磁石凑过去，" + MAT1[G1.mat] + "一动不动。";
+  logAdd("#g1Log", "认材料：" + MAT1[G1.mat] + " → " + (ok ? "被吸住" : "没反应"));
+  if(ok){
+    G1.phase = "mag";
+    $("#g1StageA").style.display = "none";
+    $("#g1StageB").style.display = "block";
+    $("#g1Hint").textContent = "接下来：怎么让铁针带上磁性，又该把它放在哪儿？";
+  }
+});
+
 $("#g1Run").addEventListener("click", function(){
-  if(G1.done) return;
+  if(G1.done || G1.phase !== "mag") return;
   if(!G1.treat || !G1.place){ toast("先选处理方式和放置方式"); return; }
   var g1btn = $("#g1Run");
   g1btn.disabled = true;
@@ -668,34 +768,36 @@ $("#g1Run").addEventListener("click", function(){
   if(ok) setTimeout(function(){ completeChapter(); }, 1150);
 });
 
-/* ============ 第二幕：造纸（试出成色） ============ */
-var G2 = { mat:"", proc:"", tries:0, done:false };
+/* ============ 第二幕：造纸（原料 + 沤制 + 抄法） ============ */
+var G2 = { mat:"", proc:"", hand:"", tries:0, done:false };
 var M2 = { hemp:["麻头", 78], bark:["树皮", 74], net:["破渔网", 76], sawdust:["木屑", 26], silk:["生丝", 16] };
 var P2 = { lime:["石灰水沤七天", 18], water:["清水泡一夜", 6], none:["不处理直接捣", 0] };
+var H2 = { steady:["匀速平抄", 4], fast:["急着快抄", -8], slow:["手抖停停走走", -6] };
 
 function resetPaper(){
-  G2 = { mat:"", proc:"", tries:0, done:false };
-  chipsClear("#g2Mat"); chipsClear("#g2Proc");
+  G2 = { mat:"", proc:"", hand:"", tries:0, done:false };
+  chipsClear("#g2Mat"); chipsClear("#g2Proc"); chipsClear("#g2Hand");
   $("#g2Log").innerHTML = "";
   $("#g2Result").textContent = "还没有抄过。";
   $("#g2Bar").style.width = "0%";
-  $("#g2Hint").textContent = "蔡伦说：「要又轻，又能写字。」原料和制法都能换，抄一张看看成色。";
+  $("#g2Hint").textContent = "蔡伦说：「要又轻，又能写字。」原料、制法和抄法都能换，抄一张看看成色。";
 }
 onChips("#g2Mat", function(v){ G2.mat = v; });
 onChips("#g2Proc", function(v){ G2.proc = v; });
+onChips("#g2Hand", function(v){ G2.hand = v; });
 
 $("#g2Run").addEventListener("click", function(){
   if(G2.done) return;
-  if(!G2.mat || !G2.proc){ toast("先选原料和处理方式"); return; }
+  if(!G2.mat || !G2.proc || !G2.hand){ toast("原料、制法、抄法都要选"); return; }
   G2.tries++;
-  var score = Math.min(100, M2[G2.mat][1] + P2[G2.proc][1]);
+  var score = Math.min(100, M2[G2.mat][1] + P2[G2.proc][1] + H2[G2.hand][1]);
   $("#g2Bar").style.width = score + "%";
   var msg;
-  if(score >= 92){
+  if(score >= 96){
     msg = "纸面匀白，揭起来不破，蘸墨不洇——就是它了。";
     G2.done = true;
-  } else if(score >= 80){
-    msg = "纸是成了，可一面粗糙，笔一写就毛。";
+  } else if(score >= 86){
+    msg = "纸是成了，可一面厚一面薄，笔一写就毛。";
   } else if(score >= 55){
     msg = "又硬又脆，一折就裂。";
   } else if(score >= 30){
@@ -704,17 +806,18 @@ $("#g2Run").addEventListener("click", function(){
     msg = "一进水就散了，连纤维都没留住。";
   }
   $("#g2Result").textContent = msg;
-  logAdd("#g2Log", "第 " + G2.tries + " 张：" + M2[G2.mat][0] + " + " + P2[G2.proc][0] + " → 成色 " + score);
+  logAdd("#g2Log", "第 " + G2.tries + " 张：" + M2[G2.mat][0] + " + " + P2[G2.proc][0] + " + " + H2[G2.hand][0] + " → 成色 " + score);
   if(G2.done) setTimeout(function(){ completeChapter(); }, 900);
 });
 
-/* ============ 第三幕：火药（先发现，再调准） ============ */
-var G3 = { picked:[], phase:"a", tries:0, done:false, hints:0 };
+/* ============ 第三幕：火药（先发现，再磨细，再调准） ============ */
+var G3 = { picked:[], phase:"a", grind:"", tries:0, done:false, hints:0 };
 var MATS = { salt:"硝石", sulf:"硫磺", char:"木炭", cinnabar:"朱砂", honey:"蜂蜜", resin:"松脂" };
+var GRIND = { coarse:"粗砂粒", fine:"细粉末" };
 
 function resetPowder(){
-  G3 = { picked:[], phase:"a", tries:0, done:false };
-  chipsClear("#g3Mats");
+  G3 = { picked:[], phase:"a", grind:"", tries:0, done:false, hints:0 };
+  chipsClear("#g3Mats"); chipsClear("#g3Grind");
   $("#g3Log").innerHTML = "";
   $("#g3Log2").innerHTML = "";
   $("#g3Result").textContent = "丹炉里还是冷的。";
@@ -723,7 +826,6 @@ function resetPowder(){
   $("#g3HintLine").className = "hintLine";
   $("#btnHint").disabled = false;
   $("#btnHint").textContent = "提 示";
-  G3.hints = 0;
   $("#g3Stage").style.display = "block";
   $("#g3Ratio").style.display = "none";
   $("#g3Hint").textContent = "老道士只是在乱配丹药。从六味药里挑几味，点火看看会发生什么。";
@@ -731,6 +833,7 @@ function resetPowder(){
   $("#saltV").textContent = "60"; $("#sulfV").textContent = "20"; $("#charV").textContent = "20";
   powderTotal();
 }
+onChips("#g3Grind", function(v){ G3.grind = v; });
 
 $("#g3Mats").addEventListener("click", function(e){
   var c = e.target.closest ? e.target.closest(".chip") : null;
@@ -756,7 +859,7 @@ $("#g3Burn").addEventListener("click", function(){
     G3.phase = "b";
     $("#g3Stage").style.display = "none";
     $("#g3Ratio").style.display = "block";
-    $("#g3Hint").textContent = "发现会爆的组合了。现在调比例——硝石要多，硫磺和木炭要少，多试几次。";
+    $("#g3Hint").textContent = "发现会爆的组合了。接下来：药粉磨得越细，火越猛；比例也要一点点试。";
   } else if(G3.picked.length === 1){
     msg = "只烧焦了这一味，没有动静。";
   } else if(G3.picked.indexOf("honey") >= 0 || G3.picked.indexOf("resin") >= 0){
@@ -783,12 +886,10 @@ $("#btnHint").addEventListener("click", function(){
   G3.hints++;
   var line = $("#g3HintLine");
   if(G3.hints === 1){
-    // 第一次：只给方向，不给数字
     line.className = "hintLine";
     line.textContent = "墙角堆着三味药，硝石的痕迹最重——它大概要占大半，另外两味少些。";
     logAdd("#g3Log2", "提示：硝石占大半，硫磺与木炭少些");
   } else {
-    // 第二次：给明确比例
     line.className = "hintLine clear";
     line.textContent = "火光里，老道士在墙上补了一行小字：硝七成半，磺一成，炭一成半。";
     logAdd("#g3Log2", "提示：硝 75 ／ 磺 10 ／ 炭 15");
@@ -799,12 +900,15 @@ $("#btnHint").addEventListener("click", function(){
 
 $("#btnFire").addEventListener("click", function(){
   if(G3.phase !== "b" || G3.done) return;
+  if(!G3.grind){ toast("先把药粉磨一磨"); return; }
   var a = +$("#salt").value, b = +$("#sulf").value, c = +$("#char").value;
   var total = a + b + c;
   var d = Math.abs(a - 75) + Math.abs(b - 10) + Math.abs(c - 15);
   G3.tries++;
   var msg, ok = false;
-  if(Math.abs(total - 100) > 2){
+  if(G3.grind === "coarse"){
+    msg = "药粉还是粗砂粒，火星只闪一下就灭了——得磨细。";
+  } else if(Math.abs(total - 100) > 2){
     msg = "药量对不上，罐子不是空的，就是溢出来了。";
   } else if(d <= 6){
     msg = "轰的一声，整间丹房都亮了——成了。";
@@ -815,29 +919,33 @@ $("#btnFire").addEventListener("click", function(){
     msg = "只冒火苗，不响。";
   }
   $("#g3RatioResult").textContent = msg;
-  logAdd("#g3Log2", "第 " + G3.tries + " 次：硝" + a + " 磺" + b + " 炭" + c + " → " + (ok ? "爆响！" : (Math.abs(total - 100) > 2 ? "药量不对" : "不响")));
+  logAdd("#g3Log2", "第 " + G3.tries + " 次：硝" + a + " 磺" + b + " 炭" + c + " ／" + GRIND[G3.grind] + " → " + (ok ? "爆响！" : (G3.grind === "coarse" ? "粉末太粗" : (Math.abs(total - 100) > 2 ? "药量不对" : "不响"))));
   if(ok) setTimeout(function(){ completeChapter(); }, 1000);
 });
 
-/* ============ 第四幕：先试出材料，再去印 ============ */
-var G4 = { mat:"", tries:0, done:false };
+/* ============ 第四幕：材料 → 火候 → 去印 ============ */
+var G4 = { mat:"", fire:"", tries:0, done:false };
 var M4 = { wood:"木头", copper:"铜", clay:"胶泥" };
+var F4 = { low:"文火慢烧", mid:"中火烧透", high:"猛火急烧" };
 
 function resetMaterial(){
-  G4 = { mat:"", tries:0, done:false };
-  chipsClear("#g4Mat");
+  G4 = { mat:"", fire:"", tries:0, done:false };
+  chipsClear("#g4Mat"); chipsClear("#g4FireLevel");
   $("#g4Log").innerHTML = "";
   $("#g4Result").textContent = "还没有试过。";
   $("#g4FireRow").style.display = "none";
+  $("#g4FireStage").style.display = "none";
   $("#g4GoRow").style.display = "none";
 }
 onChips("#g4Mat", function(v){ G4.mat = v; });
+onChips("#g4FireLevel", function(v){ G4.fire = v; });
 
 $("#g4Test").addEventListener("click", function(){
   if(G4.done) return;
   if(!G4.mat){ toast("先选一种材料"); return; }
   G4.tries++;
   $("#g4FireRow").style.display = "none";
+  $("#g4FireStage").style.display = "none";
   var msg;
   if(G4.mat === "wood"){
     msg = "木字一沾墨就胀，印出来糊成一片——这条路走不通。";
@@ -853,11 +961,29 @@ $("#g4Test").addEventListener("click", function(){
 
 $("#g4Fire").addEventListener("click", function(){
   if(G4.done) return;
-  G4.done = true;
-  $("#g4Result").textContent = "烧过的泥字又硬又轻，印出来棱角分明——就用它。";
   $("#g4FireRow").style.display = "none";
+  $("#g4FireStage").style.display = "block";
+});
+
+$("#g4FireRun").addEventListener("click", function(){
+  if(G4.done) return;
+  if(!G4.fire){ toast("先选火候"); return; }
+  G4.tries++;
+  if(G4.fire === "low"){
+    $("#g4Result").textContent = "火候不够，字胎还是软的，一按就碎——再烧烧。";
+    logAdd("#g4Log", "烧制 " + F4.low + " → 没烧透");
+    return;
+  }
+  if(G4.fire === "high"){
+    $("#g4Result").textContent = "火烧太猛，泥字裂出细纹，一印就崩——火候要收一收。";
+    logAdd("#g4Log", "烧制 " + F4.high + " → 烧裂了");
+    return;
+  }
+  G4.done = true;
+  $("#g4FireStage").style.display = "none";
+  $("#g4Result").textContent = "烧过的泥字又硬又轻，印出来棱角分明——就用它。";
   $("#g4GoRow").style.display = "flex";
-  logAdd("#g4Log", "入火烧硬：胶泥活字 → 可行");
+  logAdd("#g4Log", "烧制 " + F4.mid + "：胶泥活字 → 可行");
 });
 
 $("#g4Go").addEventListener("click", function(){
@@ -910,6 +1036,13 @@ $("#btnFree").addEventListener("click", function(){ location.href = "print.html"
       setTimeout(function(){
         for(var hi = 0; hi < hnum; hi++) $("#btnHint").click();
       }, 500);
+    }
+    if(q.get("fire")){
+      setTimeout(function(){
+        G4.mat = "clay";
+        $("#g4Test").click();
+        $("#g4Fire").click();
+      }, 400);
     }
     if(q.get("try")){
       setTimeout(function(){
