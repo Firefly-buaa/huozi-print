@@ -150,6 +150,11 @@ body.inrun .hud{opacity:1}
   min-height:44px;font-size:13.5px;line-height:1.9;color:#4f4437;margin-top:12px;
   padding:10px 14px;border-left:2px solid var(--seal);background:rgba(255,253,246,.5);
 }
+.hintLine{
+  min-height:22px;font-size:12.5px;line-height:1.8;letter-spacing:.05em;color:#9a8873;
+  margin-top:8px;padding-left:2px;transition:color .25s;
+}
+.hintLine.clear{color:var(--ink);background:rgba(166,58,46,.07);border-left:2px solid var(--seal);padding:6px 10px}
 .qbar{height:6px;border-radius:99px;background:rgba(120,95,60,.16);overflow:hidden;margin-top:10px}
 .qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b08a4f,#a63a2e);transition:width .4s}
 
@@ -386,7 +391,11 @@ body.inrun .hud{opacity:1}
               <label>木炭 <input type="range" id="char" min="0" max="100" value="20"><b id="charV">20</b></label>
             </div>
             <div class="mixTotal" id="mixTotal">合计 <b id="mixTotalV">100</b>%</div>
-            <div class="gBtnRow"><button class="btn" id="btnFire">点 火</button></div>
+            <div class="gBtnRow">
+              <button class="btn" id="btnFire">点 火</button>
+              <button class="btn ghost" id="btnHint">提 示</button>
+            </div>
+            <div class="hintLine" id="g3HintLine"></div>
             <div class="result" id="g3RatioResult">再试一次，看看爆不爆。</div>
           </div>
           <aside class="logBox"><h4>丹 房 记 录</h4><ul id="g3Log2"></ul></aside>
@@ -700,7 +709,7 @@ $("#g2Run").addEventListener("click", function(){
 });
 
 /* ============ 第三幕：火药（先发现，再调准） ============ */
-var G3 = { picked:[], phase:"a", tries:0, done:false };
+var G3 = { picked:[], phase:"a", tries:0, done:false, hints:0 };
 var MATS = { salt:"硝石", sulf:"硫磺", char:"木炭", cinnabar:"朱砂", honey:"蜂蜜", resin:"松脂" };
 
 function resetPowder(){
@@ -710,6 +719,11 @@ function resetPowder(){
   $("#g3Log2").innerHTML = "";
   $("#g3Result").textContent = "丹炉里还是冷的。";
   $("#g3RatioResult").textContent = "再试一次，看看爆不爆。";
+  $("#g3HintLine").textContent = "";
+  $("#g3HintLine").className = "hintLine";
+  $("#btnHint").disabled = false;
+  $("#btnHint").textContent = "提 示";
+  G3.hints = 0;
   $("#g3Stage").style.display = "block";
   $("#g3Ratio").style.display = "none";
   $("#g3Hint").textContent = "老道士只是在乱配丹药。从六味药里挑几味，点火看看会发生什么。";
@@ -763,6 +777,25 @@ function powderTotal(){
 $("#salt").addEventListener("input", powderTotal);
 $("#sulf").addEventListener("input", powderTotal);
 $("#char").addEventListener("input", powderTotal);
+
+$("#btnHint").addEventListener("click", function(){
+  if(G3.phase !== "b" || G3.done) return;
+  G3.hints++;
+  var line = $("#g3HintLine");
+  if(G3.hints === 1){
+    // 第一次：只给方向，不给数字
+    line.className = "hintLine";
+    line.textContent = "墙角堆着三味药，硝石的痕迹最重——它大概要占大半，另外两味少些。";
+    logAdd("#g3Log2", "提示：硝石占大半，硫磺与木炭少些");
+  } else {
+    // 第二次：给明确比例
+    line.className = "hintLine clear";
+    line.textContent = "火光里，老道士在墙上补了一行小字：硝七成半，磺一成，炭一成半。";
+    logAdd("#g3Log2", "提示：硝 75 ／ 磺 10 ／ 炭 15");
+    this.disabled = true;
+    this.textContent = "提示已给完";
+  }
+});
 
 $("#btnFire").addEventListener("click", function(){
   if(G3.phase !== "b" || G3.done) return;
@@ -872,6 +905,12 @@ $("#btnFree").addEventListener("click", function(){ location.href = "print.html"
     enterChapter(i);
     if(q.get("go")) launchChapter();
     if(q.get("ratio")){ G3.picked = ["salt", "sulf", "char"]; $("#g3Burn").click(); }
+    if(q.get("hint")){
+      var hnum = +q.get("hint");
+      setTimeout(function(){
+        for(var hi = 0; hi < hnum; hi++) $("#btnHint").click();
+      }, 500);
+    }
     if(q.get("try")){
       setTimeout(function(){
         G1.treat = "wipe"; G1.place = "table";
