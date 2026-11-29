@@ -256,7 +256,18 @@ body.inrun .hud{opacity:1}
 .fireGauge .zone{position:absolute;left:55%;width:25%;top:0;bottom:0;background:rgba(166,58,46,.16);
   border-left:1px dashed rgba(166,58,46,.5);border-right:1px dashed rgba(166,58,46,.5)}
 .gaugeLabel{font-size:11.5px;color:#8a7761;letter-spacing:.08em;margin-top:6px}
-.grindWrap{max-width:420px}
+.grindRow{display:flex;align-items:center;gap:16px;margin-top:6px}
+.mill{position:relative;width:74px;height:74px;border-radius:50%;border:1px solid var(--line);flex:none;
+  background:radial-gradient(circle at 40% 35%,#ddcdae,#a78f6b 70%,#8a7353);
+  box-shadow:inset 0 -6px 12px rgba(90,70,40,.25)}
+.mill .millStone{position:absolute;left:50%;top:50%;width:22px;height:40px;margin:-20px 0 0 -11px;
+  border-radius:60% 60% 30% 30%;background:linear-gradient(180deg,#6f5b42,#443423);transform-origin:50% 85%}
+.mill.on .millStone{animation:millTurn .8s linear infinite}
+@keyframes millTurn{to{transform:rotate(360deg)}}
+.mill .millDust{position:absolute;left:50%;bottom:7px;width:42px;height:12px;margin-left:-21px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 60%,#f2e6cc,#cbb590 72%,transparent);
+  opacity:.18;transition:opacity .2s,transform .2s}
+.grindCol{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -449,10 +460,13 @@ body.inrun .hud{opacity:1}
         <div class="lab">
           <div class="labMain">
             <div class="stepLine">② 研磨：按住药碾转动，把药磨细（松手会停）</div>
-            <div class="grindWrap">
-              <button class="btn ghost" id="g3GrindBtn">按 住 研 磨</button>
-              <div class="gauge"><i id="g3GrindBar"></i></div>
-              <div class="gaugeLabel" id="g3GrindLabel">药粉：0%</div>
+            <div class="grindRow">
+              <div class="mill" id="g3Mill"><span class="millStone"></span><span class="millDust" id="g3MillDust"></span></div>
+              <div class="grindCol">
+                <button class="btn ghost" id="g3GrindBtn">按 住 研 磨</button>
+                <div class="gauge"><i id="g3GrindBar"></i></div>
+                <div class="gaugeLabel" id="g3GrindLabel">粗砂：0%</div>
+              </div>
             </div>
             <div class="stepLine">③ 三味药的比例（合计 100），多试几次</div>
             <div class="mix">
@@ -918,11 +932,33 @@ var MATS = { salt:"硝石", sulf:"硫磺", char:"木炭", cinnabar:"朱砂", hon
 
 function grindRender(){
   $("#g3GrindBar").style.width = G3.grind + "%";
-  $("#g3GrindLabel").textContent = G3.grind >= 85 ? "药粉：细（够了）" : "药粉：" + G3.grind + "%";
+  var label;
+  if(G3.grind >= 85) label = "细粉：够了";
+  else if(G3.grind >= 60) label = "细砂：" + G3.grind + "%";
+  else if(G3.grind >= 30) label = "砂粒：" + G3.grind + "%";
+  else label = "粗砂：" + G3.grind + "%";
+  $("#g3GrindLabel").textContent = label;
+  var dust = $("#g3MillDust");
+  dust.style.opacity = (0.18 + G3.grind / 100 * 0.72).toFixed(2);
+  dust.style.transform = "scaleX(" + (0.7 + G3.grind / 100 * 0.7).toFixed(2) + ")";
+}
+function startGrind(){
+  if(G3.phase !== "b" || G3.done) return;
+  if(G3.gTimer) return;
+  G3.grinding = true;
+  $("#g3Mill").classList.add("on");
+  $("#g3GrindBtn").textContent = "研 磨 中…";
+  G3.gTimer = setInterval(function(){
+    G3.grind = Math.min(100, G3.grind + 3);
+    grindRender();
+    if(G3.grind >= 100) stopGrind();
+  }, 100);
 }
 function stopGrind(){
   if(G3.gTimer){ clearInterval(G3.gTimer); G3.gTimer = null; }
   G3.grinding = false;
+  $("#g3Mill").classList.remove("on");
+  $("#g3GrindBtn").textContent = "按 住 研 磨";
 }
 function resetPowder(){
   stopGrind();
@@ -948,12 +984,7 @@ $("#g3GrindBtn").addEventListener("pointerdown", function(e){
   if(G3.phase !== "b" || G3.done) return;
   if(G3.gTimer) return;
   e.preventDefault();
-  G3.grinding = true;
-  G3.gTimer = setInterval(function(){
-    G3.grind = Math.min(100, G3.grind + 7);
-    grindRender();
-    if(G3.grind >= 100) stopGrind();
-  }, 100);
+  startGrind();
 });
 window.addEventListener("pointerup", stopGrind);
 
@@ -1188,6 +1219,16 @@ $("#btnFree").addEventListener("click", function(){ location.href = "print.html"
       setTimeout(function(){
         G2.mat = "hemp"; G2.proc = "lime"; G2.hand = "steady";
         $("#g2Run").click();
+      }, 400);
+    }
+    if(q.get("mill")){
+      setTimeout(function(){
+        G3.phase = "b";
+        $("#g3Stage").style.display = "none";
+        $("#g3Ratio").style.display = "block";
+        G3.grind = 62;
+        grindRender();
+        $("#g3Mill").classList.add("on");
       }, 400);
     }
     if(q.get("fire")){
