@@ -625,7 +625,7 @@ function resetCompass(){
   chipsClear("#g1Treat"); chipsClear("#g1Place");
   $("#g1Log").innerHTML = "";
   $("#g1Result").textContent = "还没有试过。";
-  $("#needle2").style.transform = "rotate(0deg)";
+  $("#needle2").style.transform = "translate(-50%,-100%) rotate(0deg)";
   $("#g1Hint").textContent = "老工匠只知道「磁石能吸铁」。试出让它指南的办法——错了不罚，记下来就行。";
 }
 onChips("#g1Treat", function(v){ G1.treat = v; });
@@ -634,10 +634,13 @@ onChips("#g1Place", function(v){ G1.place = v; });
 $("#g1Run").addEventListener("click", function(){
   if(G1.done) return;
   if(!G1.treat || !G1.place){ toast("先选处理方式和放置方式"); return; }
+  var g1btn = $("#g1Run");
+  g1btn.disabled = true;
+  setTimeout(function(){ g1btn.disabled = false; }, 1100);
   G1.tries++;
   var ok = (G1.treat === "rub") && (G1.place === "water" || G1.place === "thread");
   var ang = ok ? 180 : [40, 110, 250, 310][Math.floor(Math.random() * 4)];
-  $("#needle2").style.transform = "rotate(" + ang + "deg)";
+  $("#needle2").style.transform = "translate(-50%,-100%) rotate(" + ang + "deg)";
   var msg;
   if(ok){
     msg = "针慢慢转了两圈，稳稳停住，指着同一个方向——它不是碰巧，是真的认南北。";
@@ -653,7 +656,7 @@ $("#g1Run").addEventListener("click", function(){
   }
   $("#g1Result").textContent = msg;
   logAdd("#g1Log", "第 " + G1.tries + " 试：" + N1[G1.treat] + " + " + P1[G1.place] + " → " + (ok ? "指南了！" : "不指南"));
-  if(ok) setTimeout(function(){ completeChapter(); }, 900);
+  if(ok) setTimeout(function(){ completeChapter(); }, 1150);
 });
 
 /* ============ 第二幕：造纸（试出成色） ============ */
@@ -869,6 +872,12 @@ $("#btnFree").addEventListener("click", function(){ location.href = "print.html"
     enterChapter(i);
     if(q.get("go")) launchChapter();
     if(q.get("ratio")){ G3.picked = ["salt", "sulf", "char"]; $("#g3Burn").click(); }
+    if(q.get("try")){
+      setTimeout(function(){
+        G1.treat = "wipe"; G1.place = "table";
+        $("#g1Run").click();
+      }, 400);
+    }
   }
   if(q.get("win")){
     setTimeout(completeChapter, 300);
