@@ -125,66 +125,64 @@ body.inrun .hud{opacity:1}
 .gBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a6a52,#25201a);transition:width .2s}
 .gBar.seal i{background:linear-gradient(90deg,#c07a4a,#a63a2e)}
 
-/* 司南 */
-.dialWrap{display:grid;place-items:center;margin:6px 0 4px}
-.dial{
-  position:relative;width:clamp(240px,34vh,320px);height:clamp(240px,34vh,320px);border-radius:50%;
+/* ---------- 实验台 ---------- */
+.lab{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.labMain{min-width:0}
+.stepLine{font-size:12.5px;letter-spacing:.14em;color:#7a6852;margin:14px 0 8px}
+.stepLine:first-child{margin-top:0}
+.chipRow{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  padding:9px 16px;border:1px solid var(--line);border-radius:4px;cursor:pointer;
+  font-size:13.5px;letter-spacing:.08em;color:#4f4437;background:rgba(255,253,246,.65);
+  transition:background .15s,color .15s,transform .12s,border-color .15s;user-select:none;
+}
+.chip:hover{transform:translateY(-1px);border-color:rgba(166,58,46,.45)}
+.chip.on{background:var(--ink);color:#f3ecdd;border-color:var(--ink);box-shadow:0 2px 6px rgba(40,30,18,.18)}
+.logBox{
+  border:1px solid var(--line);background:rgba(255,253,246,.55);padding:12px 14px;
+  border-radius:4px;min-height:210px;
+}
+.logBox h4{margin:0 0 10px;font-size:11px;letter-spacing:.3em;color:var(--seal);font-weight:600}
+.logBox ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
+.logBox li{font-size:11.5px;line-height:1.7;color:#6b5c4c;border-bottom:1px dashed rgba(120,90,60,.16);padding-bottom:6px}
+.logBox li:last-child{border-bottom:0}
+.result{
+  min-height:44px;font-size:13.5px;line-height:1.9;color:#4f4437;margin-top:12px;
+  padding:10px 14px;border-left:2px solid var(--seal);background:rgba(255,253,246,.5);
+}
+.qbar{height:6px;border-radius:99px;background:rgba(120,95,60,.16);overflow:hidden;margin-top:10px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b08a4f,#a63a2e);transition:width .4s}
+
+/* 司南小盘 */
+.dialMini{display:grid;place-items:center;margin:0 0 14px}
+.dial2{
+  position:relative;width:190px;height:190px;border-radius:50%;
   background:radial-gradient(circle at 50% 42%,#e7d9bd,#cdb894 62%,#b79f7a);
-  border:1px solid rgba(90,70,40,.4);box-shadow:inset 0 4px 18px rgba(90,70,40,.22),0 10px 26px rgba(80,60,35,.16);
-  touch-action:none;user-select:none;
+  border:1px solid rgba(90,70,40,.4);
+  box-shadow:inset 0 4px 14px rgba(90,70,40,.2),0 8px 18px rgba(80,60,35,.14);
 }
-.dial .mark{position:absolute;z-index:4;font-size:13px;color:#7a5f3d;letter-spacing:0;font-weight:600;text-shadow:0 1px 0 rgba(255,250,235,.7)}
-.dial .mn{left:50%;top:12px;transform:translateX(-50%)}
-.dial .ms{left:50%;bottom:12px;transform:translateX(-50%);color:var(--seal)}
-.dial .me{right:14px;top:50%;transform:translateY(-50%)}
-.dial .mw{left:14px;top:50%;transform:translateY(-50%)}
-.needle{position:absolute;left:50%;top:50%;width:10px;height:38%;transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(0deg);cursor:grab;z-index:2}
-.needle::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#4a3b2a,#8a7050 45%,#3a3027);border-radius:5px 5px 2px 2px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.needle .needleTip{position:absolute;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:16px solid var(--seal)}
-.spoon{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,10%);
-  padding:8px 14px;border-radius:99px;background:linear-gradient(160deg,#8d8477,#5f584d);
-  color:#f2ead8;font-size:12px;letter-spacing:.1em;cursor:grab;z-index:3;touch-action:none;
-  box-shadow:0 4px 10px rgba(40,30,20,.3);user-select:none;
+.dial2 .m2{position:absolute;font-size:11px;color:#7a5f3d;font-weight:600}
+.dial2 .mn{left:50%;top:8px;transform:translateX(-50%)}
+.dial2 .ms{left:50%;bottom:8px;transform:translateX(-50%);color:var(--seal)}
+.dial2 .me{right:10px;top:50%;transform:translateY(-50%)}
+.dial2 .mw{left:10px;top:50%;transform:translateY(-50%)}
+.needle2{
+  position:absolute;left:50%;top:50%;width:7px;height:34%;transform-origin:50% 100%;
+  transform:translate(-50%,-100%) rotate(0deg);
+  transition:transform 1s cubic-bezier(.3,.9,.3,1);
+  background:linear-gradient(180deg,#4a3b2a,#8a7050 45%,#3a3027);border-radius:4px;
 }
-.spoon:active{cursor:grabbing}
-.spoon.hide{display:none}
-.gFoot{text-align:center;font-size:12px;color:#8a7761;letter-spacing:.14em}
+.needle2::before{
+  content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);
+  width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid var(--seal);
+}
 
-/* 造纸 */
-.paperStage{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:stretch;min-height:190px}
-.mortar{
-  border:1px solid var(--line);border-radius:6px;background:rgba(255,253,246,.6);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-  cursor:pointer;user-select:none;font-size:14px;letter-spacing:.2em;color:#5d4f40;
-  transition:transform .1s;
-}
-.mortar:active{transform:scale(.97)}
-.mortar b{font-family:Consolas,monospace;font-size:13px;color:var(--seal);letter-spacing:.04em}
-.mortar.mashDone{opacity:.42;pointer-events:none}
-.vat{
-  position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(214,201,175,.45),rgba(190,174,146,.55));
-  touch-action:none;
-}
-.vat::before{content:"纸浆池";position:absolute;left:14px;top:12px;font-size:11px;letter-spacing:.2em;color:#8a7761}
-.vat .mesh{
-  position:absolute;left:8%;top:50%;transform:translate(0,-50%);
-  width:120px;height:64%;border-radius:2px;
-  background:repeating-linear-gradient(90deg,rgba(120,95,60,.5) 0 1px,transparent 1px 5px),
-             repeating-linear-gradient(0deg,rgba(120,95,60,.35) 0 1px,transparent 1px 6px);
-  border:1px solid rgba(110,85,50,.55);opacity:.85;
-}
-.vat.drag{background:linear-gradient(180deg,rgba(208,193,164,.6),rgba(176,158,128,.7))}
-.gBtnRow{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-#g2Dry{opacity:.35}
-
-/* 火药 */
-.mix{display:flex;flex-direction:column;gap:14px;max-width:520px;margin:0 auto}
+/* 火药配比 */
+.mix{display:flex;flex-direction:column;gap:14px;max-width:520px;margin:8px 0 4px}
 .mix label{display:grid;grid-template-columns:56px 1fr 44px;align-items:center;gap:14px;font-size:13.5px;letter-spacing:.16em;color:#5d4f40}
 .mix input[type=range]{width:100%;accent-color:#a63a2e}
 .mix b{text-align:right;font-family:Consolas,monospace;color:var(--seal);letter-spacing:.02em}
-.mixTotal{text-align:center;margin:16px 0 4px;font-size:13px;letter-spacing:.14em;color:#7a6852}
+.mixTotal{text-align:center;margin:12px 0 4px;font-size:13px;letter-spacing:.14em;color:#7a6852}
 .mixTotal b{color:var(--ink);font-family:Consolas,monospace}
 .mixTotal.bad b{color:var(--seal)}
 .flash{animation:flash .6s}
@@ -220,7 +218,7 @@ body.inrun .hud{opacity:1}
 
 @media (max-width:760px){
   .endGrid{grid-template-columns:repeat(2,1fr)}
-  .paperStage{grid-template-columns:1fr;min-height:auto}
+  .lab{grid-template-columns:1fr}
   .mortar{padding:22px 0}
 }
 </style>
@@ -292,16 +290,32 @@ body.inrun .hud{opacity:1}
     <div class="gameBox">
       <div class="gTop"><span class="gNum">第一幕 · 战国</span><span>司南</span></div>
       <h2 class="gTitle">司 南</h2>
-      <p class="gHint" id="g1Hint">按住磁石，沿同一个方向来回摩擦铁针</p>
-      <div class="dialWrap">
-        <div class="dial" id="dial">
-          <span class="mark mn">北</span><span class="mark me">东</span><span class="mark ms">南</span><span class="mark mw">西</span>
-          <div class="needle" id="needle"><i class="needleTip"></i></div>
-          <div class="spoon" id="spoon">磁石</div>
+      <p class="gHint" id="g1Hint">老工匠只知道「磁石能吸铁」。试出让它指南的办法——错了不罚，记下来就行。</p>
+      <div class="lab">
+        <div class="labMain">
+          <div class="dialMini">
+            <div class="dial2">
+              <span class="m2 mn">北</span><span class="m2 me">东</span><span class="m2 ms">南</span><span class="m2 mw">西</span>
+              <div class="needle2" id="needle2"></div>
+            </div>
+          </div>
+          <div class="stepLine">① 铁针怎么处理？</div>
+          <div class="chipRow" id="g1Treat">
+            <div class="chip" data-v="none">原样放着</div>
+            <div class="chip" data-v="rub">磁石同向摩擦</div>
+            <div class="chip" data-v="wipe">磁石来回乱蹭</div>
+          </div>
+          <div class="stepLine">② 放在哪里？</div>
+          <div class="chipRow" id="g1Place">
+            <div class="chip" data-v="table">桌面上</div>
+            <div class="chip" data-v="water">水碗里浮着</div>
+            <div class="chip" data-v="thread">丝线吊起来</div>
+          </div>
+          <div class="gBtnRow"><button class="btn" id="g1Run">试 一 试</button></div>
+          <div class="result" id="g1Result">还没有试过。</div>
         </div>
+        <aside class="logBox"><h4>实 验 记 录</h4><ul id="g1Log"></ul></aside>
       </div>
-      <div class="gBar"><i id="g1Bar"></i></div>
-      <div class="gFoot" id="g1Count">磁化 0 / 6</div>
     </div>
   </section>
 
@@ -310,12 +324,29 @@ body.inrun .hud{opacity:1}
     <div class="gameBox">
       <div class="gTop"><span class="gNum">第二幕 · 东汉</span><span>蔡侯纸</span></div>
       <h2 class="gTitle">蔡 侯 纸</h2>
-      <p class="gHint" id="g2Hint">先把树皮麻头放进臼里，捣成纸浆</p>
-      <div class="paperStage">
-        <div class="mortar" id="mortar"><span>捣 臼</span><b id="g2Mash">0 / 12</b></div>
-        <div class="vat" id="vat"><div class="mesh" id="mesh"></div></div>
+      <p class="gHint" id="g2Hint">蔡伦说：「要又轻，又能写字。」原料和制法都能换，抄一张看看成色。</p>
+      <div class="lab">
+        <div class="labMain">
+          <div class="stepLine">① 用什么原料？</div>
+          <div class="chipRow" id="g2Mat">
+            <div class="chip" data-v="hemp">麻头</div>
+            <div class="chip" data-v="bark">树皮</div>
+            <div class="chip" data-v="net">破渔网</div>
+            <div class="chip" data-v="sawdust">木屑</div>
+            <div class="chip" data-v="silk">生丝</div>
+          </div>
+          <div class="stepLine">② 怎么处理？</div>
+          <div class="chipRow" id="g2Proc">
+            <div class="chip" data-v="lime">石灰水沤七天</div>
+            <div class="chip" data-v="water">清水泡一夜</div>
+            <div class="chip" data-v="none">不处理直接捣</div>
+          </div>
+          <div class="gBtnRow"><button class="btn" id="g2Run">抄 一 张</button></div>
+          <div class="result" id="g2Result">还没有抄过。</div>
+          <div class="qbar"><i id="g2Bar"></i></div>
+        </div>
+        <aside class="logBox"><h4>实 验 记 录</h4><ul id="g2Log"></ul></aside>
       </div>
-      <div class="gBtnRow"><button class="btn" id="g2Dry" disabled>压榨晾干</button></div>
     </div>
   </section>
 
@@ -324,16 +355,66 @@ body.inrun .hud{opacity:1}
     <div class="gameBox">
       <div class="gTop"><span class="gNum">第三幕 · 唐</span><span>火药</span></div>
       <h2 class="gTitle">火 药</h2>
-      <p class="gHint" id="g3Hint">墙上写着：硝七成半，磺一成，炭一成半。先配比，再研磨</p>
-      <div class="mix">
-        <label>硝石 <input type="range" id="salt" min="0" max="100" value="60"><b id="saltV">60</b></label>
-        <label>硫磺 <input type="range" id="sulf" min="0" max="100" value="20"><b id="sulfV">20</b></label>
-        <label>木炭 <input type="range" id="char" min="0" max="100" value="20"><b id="charV">20</b></label>
+      <p class="gHint" id="g3Hint">老道士只是在乱配丹药。从六味药里挑几味，点火看看会发生什么。</p>
+
+      <div id="g3Stage">
+        <div class="lab">
+          <div class="labMain">
+            <div class="stepLine">① 挑药（最多三味，再点一下取消）</div>
+            <div class="chipRow" id="g3Mats">
+              <div class="chip" data-v="salt">硝石</div>
+              <div class="chip" data-v="sulf">硫磺</div>
+              <div class="chip" data-v="char">木炭</div>
+              <div class="chip" data-v="cinnabar">朱砂</div>
+              <div class="chip" data-v="honey">蜂蜜</div>
+              <div class="chip" data-v="resin">松脂</div>
+            </div>
+            <div class="gBtnRow"><button class="btn" id="g3Burn">点 火</button></div>
+            <div class="result" id="g3Result">丹炉里还是冷的。</div>
+          </div>
+          <aside class="logBox"><h4>丹 房 记 录</h4><ul id="g3Log"></ul></aside>
+        </div>
       </div>
-      <div class="mixTotal" id="mixTotal">合计 <b id="mixTotalV">100</b>%</div>
-      <div class="gBtnRow">
-        <button class="btn" id="btnGrind">研 磨 <span id="grindCount">0/6</span></button>
-        <button class="btn" id="btnFire" disabled>点 火</button>
+
+      <div id="g3Ratio" style="display:none">
+        <div class="lab">
+          <div class="labMain">
+            <div class="stepLine">② 三味药都找对了。现在调比例（合计要 100），多试几次</div>
+            <div class="mix">
+              <label>硝石 <input type="range" id="salt" min="0" max="100" value="60"><b id="saltV">60</b></label>
+              <label>硫磺 <input type="range" id="sulf" min="0" max="100" value="20"><b id="sulfV">20</b></label>
+              <label>木炭 <input type="range" id="char" min="0" max="100" value="20"><b id="charV">20</b></label>
+            </div>
+            <div class="mixTotal" id="mixTotal">合计 <b id="mixTotalV">100</b>%</div>
+            <div class="gBtnRow"><button class="btn" id="btnFire">点 火</button></div>
+            <div class="result" id="g3RatioResult">再试一次，看看爆不爆。</div>
+          </div>
+          <aside class="logBox"><h4>丹 房 记 录</h4><ul id="g3Log2"></ul></aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 第四幕 · 活字选材 ============ -->
+  <section id="g4pre" class="screen game">
+    <div class="gameBox">
+      <div class="gTop"><span class="gNum">第四幕 · 北宋</span><span>活字选材</span></div>
+      <h2 class="gTitle">用 什 么 刻 字</h2>
+      <p class="gHint" id="g4Hint">毕昇试过木活字：一沾墨就胀，印出来糊。铜的又太沉、太费工。还有什么材料？</p>
+      <div class="lab">
+        <div class="labMain">
+          <div class="stepLine">① 选一种材料，试印一个字</div>
+          <div class="chipRow" id="g4Mat">
+            <div class="chip" data-v="wood">木头</div>
+            <div class="chip" data-v="copper">铜</div>
+            <div class="chip" data-v="clay">胶泥</div>
+          </div>
+          <div class="gBtnRow"><button class="btn" id="g4Test">试 印 一 个 字</button></div>
+          <div class="result" id="g4Result">还没有试过。</div>
+          <div class="gBtnRow" id="g4FireRow" style="display:none"><button class="btn" id="g4Fire">入 火 烧 硬</button></div>
+          <div class="gBtnRow" id="g4GoRow" style="display:none"><button class="btn" id="g4Go">去 印 一 页 诗 →</button></div>
+        </div>
+        <aside class="logBox"><h4>试 印 记 录</h4><ul id="g4Log"></ul></aside>
       </div>
     </div>
   </section>
@@ -377,29 +458,29 @@ body.inrun .hud{opacity:1}
 const CHAPTERS = [
   {
     game:"g1", num:"第一幕", era:"战国 · 约公元前四世纪", place:"楚国 · 山间工坊",
-    title:"司南", goal:"用磁石磁化铁针，再让针尖停在正南",
+    title:"司南", goal:"试出让它指南的办法",
     intro:"你落在一片竹林里。老工匠正对着一块铜盘发愁：「山里的路都一个样，进了林子就分不清南北。」他手里有一块磁石，和一根缝衣针。",
     done:"针尖稳稳指向南方。老工匠愣了很久，把铜盘揣进怀里——后来，人们叫它「司南」。",
     know:"司南是最早的指向工具。北宋时，人们把磁化的铁针装上罗盘，航海的人第一次敢离开海岸线。"
   },
   {
     game:"g2", num:"第二幕", era:"东汉 · 元兴元年（105 年）", place:"洛阳 · 尚方令作坊",
-    title:"蔡侯纸", goal:"捣浆、抄纸、压榨晾干，做出一张能写字的纸",
+    title:"蔡侯纸", goal:"试出能写字的一张纸",
     intro:"你在洛阳的官署后院醒来。一个叫蔡伦的中常侍正对着一堆树皮、麻头和破渔网皱眉：「缣帛太贵，竹简太重。若有一物，又轻又能写……」",
     done:"一张湿润的纸从竹帘上揭下来，晾在绳上。蔡伦把纸举向太阳：「就叫它纸。」",
     know:"蔡伦用树皮、麻头、破布、旧渔网造纸，成本降到普通人用得起。此后一千年，纸一直是知识的容器。"
   },
   {
     game:"g3", num:"第三幕", era:"唐 · 元和三年（808 年）", place:"嵩山 · 炼丹房",
-    title:"火药", goal:"按墙上的方子配比，让它真的燃起来",
+    title:"火药", goal:"试出哪几味药放在一起会燃，再调准比例",
     intro:"嵩山的丹房里，炉火烧了一夜。老道士说他要炼长生药，可罐底每次都是一层黑灰，有时还会「轰」地窜起火苗。他抓起笔，把配比写在墙上。",
     done:"「轰」的一声，火苗窜起半人高。老道士看着烧焦的眉毛哈哈大笑——长生没炼成，倒炼出了别的东西。",
     know:"火药本是炼丹的副产物，「一硝二磺三木炭」是古人的配比。它后来改变了战争，也改变了世界。"
   },
   {
     game:"g4", num:"第四幕", era:"北宋 · 庆历年间（1041–1048 年）", place:"杭州 · 书坊",
-    title:"活字", goal:"用活字印出一页诗",
-    intro:"书坊里堆满雕版，一块版只能印一本书。一个叫毕昇的工匠正把胶泥小块排开：「一字一印，烧硬了就能反复用。这版坏了，只换一个字。」",
+    title:"活字", goal:"试出刻活字的材料，再印一页诗",
+    intro:"书坊里堆满雕版，一块版只能印一本书。毕昇想用「一字一印」，可木字一沾墨就胀，铜字又太沉。他和你说：「你帮我试试，用什么材料刻最好。」",
     done:"一张带着墨香的纸从版上揭起。毕昇把二十个字一枚枚拆回盘里——下一本书，它们还能再用。",
     know:"毕昇的胶泥活字，是世界上最早的活字印刷之一。一版可拆、可重排，知识从此可以批量复制。"
   }
@@ -440,7 +521,7 @@ function stopTicking(){ if(tick){ clearInterval(tick); tick = null; } }
 
 /* ============ 主线流程 ============ */
 function startRun(){
-  RUN = { i:-1, totalStart:Date.now(), chapStart:Date.now(), splits:[], done:false };
+  RUN = { i:-1, totalStart:Date.now(), chapStart:Date.now(), splits:[], tries:[], done:false };
   document.body.classList.add("inrun");
   $("#hudEra").textContent = "序章";
   $("#hudTotal").textContent = "00:00";
@@ -469,11 +550,7 @@ function launchChapter(){
   if(c.game === "g1"){ resetCompass(); show("g1"); }
   else if(c.game === "g2"){ resetPaper(); show("g2"); }
   else if(c.game === "g3"){ resetPowder(); show("g3"); }
-  else {
-    var f = $("#printFrame");
-    f.src = "print.html?embed=1&t=" + Date.now();
-    show("print");
-  }
+  else if(c.game === "g4"){ resetMaterial(); show("g4pre"); }
 }
 
 function completeChapter(){
@@ -481,6 +558,7 @@ function completeChapter(){
   RUN.done = true;
   var c = CHAPTERS[RUN.i];
   RUN.splits.push(Date.now() - RUN.chapStart);
+  RUN.tries.push(RUN.i === 0 ? G1.tries : RUN.i === 1 ? G2.tries : RUN.i === 2 ? G3.tries : G4.tries);
   $("#doneTitle").textContent = c.title;
   $("#doneText").textContent = c.done;
   $("#doneKnow").textContent = c.know;
@@ -510,168 +588,168 @@ function finishRun(){
   ul.innerHTML = "";
   CHAPTERS.forEach(function(c, i){
     var li = document.createElement("li");
-    li.textContent = c.title + " " + fmt(RUN.splits[i] || 0);
+    li.textContent = c.title + " " + fmt(RUN.splits[i] || 0) + " · 试 " + (RUN.tries[i] || 0) + " 次";
     ul.appendChild(li);
   });
   show("ending");
 }
 
-/* ============ 第一幕：司南 ============ */
-var S1 = { mag:0, lastDir:0, drag:null, phase:"mag" };
+/* ============ 小游戏公共 ============ */
+function chipsClear(sel){
+  $$(sel + " .chip").forEach(function(c){ c.classList.remove("on"); });
+}
+function logAdd(listSel, text){
+  var ul = $(listSel);
+  var li = document.createElement("li");
+  li.textContent = text;
+  ul.insertBefore(li, ul.firstChild);
+  while(ul.children.length > 6) ul.removeChild(ul.lastChild);
+}
+function onChips(containerSel, cb){
+  $(containerSel).addEventListener("click", function(e){
+    var c = e.target.closest ? e.target.closest(".chip") : null;
+    if(!c) return;
+    $$(containerSel + " .chip").forEach(function(x){ x.classList.remove("on"); });
+    c.classList.add("on");
+    cb(c.dataset.v);
+  });
+}
+
+/* ============ 第一幕：司南（试出指南的办法） ============ */
+var G1 = { treat:"", place:"", tries:0, done:false };
+var N1 = { none:"原样放着", rub:"磁石同向摩擦", wipe:"磁石来回乱蹭" };
+var P1 = { table:"桌面上", water:"水碗里浮着", thread:"丝线吊起来" };
 
 function resetCompass(){
-  S1 = { mag:0, lastDir:0, drag:null, phase:"mag", angle:0, needleDrag:false };
-  $("#g1Bar").style.width = "0%";
-  $("#g1Count").textContent = "磁化 0 / 6";
-  $("#g1Hint").textContent = "按住磁石，沿同一个方向来回摩擦铁针";
-  $("#spoon").classList.remove("hide");
-  $("#needle").style.transform = "translate(-50%,-100%) rotate(0deg)";
-  $("#needle").style.cursor = "grab";
+  G1 = { treat:"", place:"", tries:0, done:false };
+  chipsClear("#g1Treat"); chipsClear("#g1Place");
+  $("#g1Log").innerHTML = "";
+  $("#g1Result").textContent = "还没有试过。";
+  $("#needle2").style.transform = "rotate(0deg)";
+  $("#g1Hint").textContent = "老工匠只知道「磁石能吸铁」。试出让它指南的办法——错了不罚，记下来就行。";
 }
+onChips("#g1Treat", function(v){ G1.treat = v; });
+onChips("#g1Place", function(v){ G1.place = v; });
 
-function compassMagnetized(delta){
-  if(S1.phase !== "mag") return;
-  if(Math.abs(delta) < 26) return;
-  var dir = delta > 0 ? 1 : -1;
-  S1.mag = (dir === S1.lastDir) ? Math.min(6, S1.mag + 1) : 1;
-  S1.lastDir = dir;
-  $("#g1Bar").style.width = (S1.mag / 6 * 100) + "%";
-  $("#g1Count").textContent = "磁化 " + S1.mag + " / 6";
-  if(S1.mag >= 6) startCalibrate();
-}
-
-function startCalibrate(){
-  S1.phase = "cal";
-  $("#spoon").classList.add("hide");
-  S1.angle = 30 + Math.random() * 120;  // 远离正南（180°）
-  $("#needle").style.transform = "translate(-50%,-100%) rotate(" + S1.angle + "deg)";
-  $("#g1Hint").textContent = "针已有磁性——拖动针尖，把它拨到正南";
-  $("#g1Count").textContent = "对准南方的刻度";
-  $("#g1Bar").style.width = "100%";
-  $("#dial").style.cursor = "grab";
-}
-
-function dialAngle(e){
-  var r = $("#dial").getBoundingClientRect();
-  var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  var a = Math.atan2(e.clientX - cx, -(e.clientY - cy)) * 180 / Math.PI;
-  return (a + 360) % 360;
-}
-
-function compassRelease(){
-  if(S1.phase !== "cal") return;
-  S1.needleDrag = false;
-  var diff = Math.abs(((S1.angle - 180 + 540) % 360) - 180);
-  if(diff <= 12) completeChapter();
-  else $("#g1Hint").textContent = diff < 40 ? "快到了，再往" + (S1.angle < 180 ? "顺" : "逆") + "时针拨一点" : "还差得远，继续拨";
-}
-
-$("#spoon").addEventListener("pointerdown", function(e){
-  if(S1.phase !== "mag") return;
-  S1.drag = { x:e.clientX };
-});
-window.addEventListener("pointermove", function(e){
-  if(S1.drag){
-    var dx = e.clientX - S1.drag.x;
-    if(Math.abs(dx) >= 26){
-      S1.drag.x = e.clientX;
-      compassMagnetized(dx);
-    }
-    return;
+$("#g1Run").addEventListener("click", function(){
+  if(G1.done) return;
+  if(!G1.treat || !G1.place){ toast("先选处理方式和放置方式"); return; }
+  G1.tries++;
+  var ok = (G1.treat === "rub") && (G1.place === "water" || G1.place === "thread");
+  var ang = ok ? 180 : [40, 110, 250, 310][Math.floor(Math.random() * 4)];
+  $("#needle2").style.transform = "rotate(" + ang + "deg)";
+  var msg;
+  if(ok){
+    msg = "针慢慢转了两圈，稳稳停住，指着同一个方向——它不是碰巧，是真的认南北。";
+    G1.done = true;
+  } else if(G1.treat === "none"){
+    msg = "铁针没有磁性，在水里乱漂，指哪儿算哪儿。";
+  } else if(G1.treat === "wipe"){
+    msg = "来回乱蹭，磁性互相抵消了——针还是不动。";
+  } else if(G1.place === "table"){
+    msg = "针上有磁性了，可桌面太涩，转不动。";
+  } else {
+    msg = "有点动静，但不够稳。";
   }
-  if(S1.needleDrag){
-    S1.angle = dialAngle(e);
-    $("#needle").style.transform = "translate(-50%,-100%) rotate(" + S1.angle + "deg)";
-  }
-});
-window.addEventListener("pointerup", function(){
-  S1.drag = null;
-  if(S1.needleDrag) compassRelease();
-});
-$("#needle").addEventListener("pointerdown", function(e){
-  if(S1.phase !== "cal") return;
-  S1.needleDrag = true;
-  e.preventDefault();
+  $("#g1Result").textContent = msg;
+  logAdd("#g1Log", "第 " + G1.tries + " 试：" + N1[G1.treat] + " + " + P1[G1.place] + " → " + (ok ? "指南了！" : "不指南"));
+  if(ok) setTimeout(function(){ completeChapter(); }, 900);
 });
 
-/* ============ 第二幕：造纸 ============ */
-var S2 = { mash:0, step:"mash", drag:null };
+/* ============ 第二幕：造纸（试出成色） ============ */
+var G2 = { mat:"", proc:"", tries:0, done:false };
+var M2 = { hemp:["麻头", 78], bark:["树皮", 74], net:["破渔网", 76], sawdust:["木屑", 26], silk:["生丝", 16] };
+var P2 = { lime:["石灰水沤七天", 18], water:["清水泡一夜", 6], none:["不处理直接捣", 0] };
 
 function resetPaper(){
-  S2 = { mash:0, step:"mash", drag:null };
-  $("#g2Mash").textContent = "0 / 12";
-  $("#mortar").classList.remove("mashDone");
-  $("#mesh").style.left = "8%";
-  $("#g2Hint").textContent = "先把树皮麻头放进臼里，捣成纸浆";
-  $("#g2Dry").disabled = true;
-  $("#g2Dry").style.opacity = ".35";
+  G2 = { mat:"", proc:"", tries:0, done:false };
+  chipsClear("#g2Mat"); chipsClear("#g2Proc");
+  $("#g2Log").innerHTML = "";
+  $("#g2Result").textContent = "还没有抄过。";
+  $("#g2Bar").style.width = "0%";
+  $("#g2Hint").textContent = "蔡伦说：「要又轻，又能写字。」原料和制法都能换，抄一张看看成色。";
 }
+onChips("#g2Mat", function(v){ G2.mat = v; });
+onChips("#g2Proc", function(v){ G2.proc = v; });
 
-$("#mortar").addEventListener("click", function(){
-  if(S2.step !== "mash") return;
-  S2.mash++;
-  $("#g2Mash").textContent = S2.mash + " / 12";
-  if(S2.mash >= 12){
-    S2.step = "dip";
-    $("#mortar").classList.add("mashDone");
-    $("#g2Hint").textContent = "浆好了——把竹帘从池子左边，匀速拖到右边";
+$("#g2Run").addEventListener("click", function(){
+  if(G2.done) return;
+  if(!G2.mat || !G2.proc){ toast("先选原料和处理方式"); return; }
+  G2.tries++;
+  var score = Math.min(100, M2[G2.mat][1] + P2[G2.proc][1]);
+  $("#g2Bar").style.width = score + "%";
+  var msg;
+  if(score >= 92){
+    msg = "纸面匀白，揭起来不破，蘸墨不洇——就是它了。";
+    G2.done = true;
+  } else if(score >= 80){
+    msg = "纸是成了，可一面粗糙，笔一写就毛。";
+  } else if(score >= 55){
+    msg = "又硬又脆，一折就裂。";
+  } else if(score >= 30){
+    msg = "捞起来全是渣，摊不成张。";
+  } else {
+    msg = "一进水就散了，连纤维都没留住。";
   }
+  $("#g2Result").textContent = msg;
+  logAdd("#g2Log", "第 " + G2.tries + " 张：" + M2[G2.mat][0] + " + " + P2[G2.proc][0] + " → 成色 " + score);
+  if(G2.done) setTimeout(function(){ completeChapter(); }, 900);
 });
 
-function paperReset(msg){
-  S2.step = "dip";
-  S2.drag = null;
-  $("#mesh").style.left = "8%";
-  $("#vat").classList.remove("drag");
-  $("#g2Hint").textContent = msg;
-}
-
-$("#vat").addEventListener("pointerdown", function(e){
-  if(S2.step !== "dip") return;
-  var r = $("#vat").getBoundingClientRect();
-  S2.drag = { x0:e.clientX, y0:e.clientY, t0:Date.now(), rect:r };
-  $("#vat").classList.add("drag");
-});
-window.addEventListener("pointermove", function(e){
-  if(!S2.drag) return;
-  var r = S2.drag.rect;
-  var pct = Math.max(4, Math.min(78, (e.clientX - r.left) / r.width * 100));
-  $("#mesh").style.left = pct + "%";
-});
-window.addEventListener("pointerup", function(e){
-  if(!S2.drag) return;
-  var d = S2.drag; S2.drag = null;
-  var r = d.rect;
-  var dx = e.clientX - d.x0, dy = Math.abs(e.clientY - d.y0), dt = Date.now() - d.t0;
-  $("#vat").classList.remove("drag");
-  if(dx < r.width * 0.5){ paperReset("拖得太短了，纸挂不满，再来一次"); return; }
-  if(dy > 90){ paperReset("手歪了，纸厚薄不匀，再来一次"); return; }
-  if(dt < 700){ paperReset("太快了，浆没挂住，再来一次"); return; }
-  S2.step = "dry";
-  $("#g2Hint").textContent = "纸抄好了——压榨、晾干";
-  $("#g2Dry").disabled = false;
-  $("#g2Dry").style.opacity = "1";
-});
-
-$("#g2Dry").addEventListener("click", function(){
-  if(S2.step !== "dry") return;
-  this.disabled = true;
-  $("#g2Hint").textContent = "压榨、晾晒中……";
-  setTimeout(function(){ completeChapter(); }, 1100);
-});
-
-/* ============ 第三幕：火药 ============ */
-var S3 = { grind:0, fired:false };
+/* ============ 第三幕：火药（先发现，再调准） ============ */
+var G3 = { picked:[], phase:"a", tries:0, done:false };
+var MATS = { salt:"硝石", sulf:"硫磺", char:"木炭", cinnabar:"朱砂", honey:"蜂蜜", resin:"松脂" };
 
 function resetPowder(){
-  S3 = { grind:0, fired:false };
+  G3 = { picked:[], phase:"a", tries:0, done:false };
+  chipsClear("#g3Mats");
+  $("#g3Log").innerHTML = "";
+  $("#g3Log2").innerHTML = "";
+  $("#g3Result").textContent = "丹炉里还是冷的。";
+  $("#g3RatioResult").textContent = "再试一次，看看爆不爆。";
+  $("#g3Stage").style.display = "block";
+  $("#g3Ratio").style.display = "none";
+  $("#g3Hint").textContent = "老道士只是在乱配丹药。从六味药里挑几味，点火看看会发生什么。";
   $("#salt").value = 60; $("#sulf").value = 20; $("#char").value = 20;
   $("#saltV").textContent = "60"; $("#sulfV").textContent = "20"; $("#charV").textContent = "20";
-  $("#grindCount").textContent = "0/6";
-  $("#btnFire").disabled = true;
-  $("#g3Hint").textContent = "墙上写着：硝七成半，磺一成，炭一成半。先配比，再研磨";
   powderTotal();
 }
+
+$("#g3Mats").addEventListener("click", function(e){
+  var c = e.target.closest ? e.target.closest(".chip") : null;
+  if(!c || G3.phase !== "a") return;
+  var v = c.dataset.v;
+  var i = G3.picked.indexOf(v);
+  if(i >= 0){ G3.picked.splice(i, 1); c.classList.remove("on"); return; }
+  if(G3.picked.length >= 3){ toast("最多三味药"); return; }
+  G3.picked.push(v);
+  c.classList.add("on");
+});
+
+$("#g3Burn").addEventListener("click", function(){
+  if(G3.phase !== "a" || G3.done) return;
+  if(!G3.picked.length){ toast("先挑药"); return; }
+  G3.tries++;
+  var names = G3.picked.map(function(v){ return MATS[v]; }).join(" + ");
+  var set = G3.picked.slice().sort().join(",");
+  var hit = (set === "char,salt,sulf");
+  var msg;
+  if(hit){
+    msg = "轰——火苗窜起半人高！这三味药凑在一起，见火就炸。";
+    G3.phase = "b";
+    $("#g3Stage").style.display = "none";
+    $("#g3Ratio").style.display = "block";
+    $("#g3Hint").textContent = "发现会爆的组合了。现在调比例——硝石要多，硫磺和木炭要少，多试几次。";
+  } else if(G3.picked.length === 1){
+    msg = "只烧焦了这一味，没有动静。";
+  } else if(G3.picked.indexOf("honey") >= 0 || G3.picked.indexOf("resin") >= 0){
+    msg = "黏糊糊地烧起来，冒黑烟，不爆。";
+  } else {
+    msg = "火苗窜了一下，没有爆响。";
+  }
+  $("#g3Result").textContent = msg;
+  logAdd("#g3Log", "第 " + G3.tries + " 次：" + names + " → " + (hit ? "爆燃！" : "没成"));
+});
 
 function powderTotal(){
   var a = +$("#salt").value, b = +$("#sulf").value, c = +$("#char").value;
@@ -679,33 +757,76 @@ function powderTotal(){
   $("#mixTotalV").textContent = a + b + c;
   $("#mixTotal").classList.toggle("bad", Math.abs(a + b + c - 100) > 2);
 }
-
 $("#salt").addEventListener("input", powderTotal);
 $("#sulf").addEventListener("input", powderTotal);
 $("#char").addEventListener("input", powderTotal);
 
-$("#btnGrind").addEventListener("click", function(){
-  if(S3.grind >= 6) return;
-  S3.grind++;
-  $("#grindCount").textContent = S3.grind + "/6";
-  if(S3.grind >= 6){
-    $("#btnFire").disabled = false;
-    $("#g3Hint").textContent = "研得很细——点火试试";
+$("#btnFire").addEventListener("click", function(){
+  if(G3.phase !== "b" || G3.done) return;
+  var a = +$("#salt").value, b = +$("#sulf").value, c = +$("#char").value;
+  var total = a + b + c;
+  var d = Math.abs(a - 75) + Math.abs(b - 10) + Math.abs(c - 15);
+  G3.tries++;
+  var msg, ok = false;
+  if(Math.abs(total - 100) > 2){
+    msg = "药量对不上，罐子不是空的，就是溢出来了。";
+  } else if(d <= 6){
+    msg = "轰的一声，整间丹房都亮了——成了。";
+    ok = true; G3.done = true;
+  } else if(d <= 20){
+    msg = "爆了一声，火光不小，但不够猛。";
+  } else {
+    msg = "只冒火苗，不响。";
   }
+  $("#g3RatioResult").textContent = msg;
+  logAdd("#g3Log2", "第 " + G3.tries + " 次：硝" + a + " 磺" + b + " 炭" + c + " → " + (ok ? "爆响！" : (Math.abs(total - 100) > 2 ? "药量不对" : "不响")));
+  if(ok) setTimeout(function(){ completeChapter(); }, 1000);
 });
 
-$("#btnFire").addEventListener("click", function(){
-  if(S3.fired) return;
-  var a = +$("#salt").value, b = +$("#sulf").value, c = +$("#char").value;
-  var ok = Math.abs(a - 75) <= 3 && Math.abs(b - 10) <= 3 && Math.abs(c - 15) <= 3 && Math.abs(a + b + c - 100) <= 2;
-  if(!ok){ toast("只冒了一阵烟——配比不对"); return; }
-  S3.fired = true;
-  $("#btnFire").disabled = true;
-  $("#g3Hint").textContent = "一点火星……着了！";
-  var box = $("#g3");
-  box.classList.add("flash");
-  setTimeout(function(){ box.classList.remove("flash"); }, 600);
-  setTimeout(function(){ completeChapter(); }, 1000);
+/* ============ 第四幕：先试出材料，再去印 ============ */
+var G4 = { mat:"", tries:0, done:false };
+var M4 = { wood:"木头", copper:"铜", clay:"胶泥" };
+
+function resetMaterial(){
+  G4 = { mat:"", tries:0, done:false };
+  chipsClear("#g4Mat");
+  $("#g4Log").innerHTML = "";
+  $("#g4Result").textContent = "还没有试过。";
+  $("#g4FireRow").style.display = "none";
+  $("#g4GoRow").style.display = "none";
+}
+onChips("#g4Mat", function(v){ G4.mat = v; });
+
+$("#g4Test").addEventListener("click", function(){
+  if(G4.done) return;
+  if(!G4.mat){ toast("先选一种材料"); return; }
+  G4.tries++;
+  $("#g4FireRow").style.display = "none";
+  var msg;
+  if(G4.mat === "wood"){
+    msg = "木字一沾墨就胀，印出来糊成一片——这条路走不通。";
+  } else if(G4.mat === "copper"){
+    msg = "字口倒是清楚，可一套铜字太沉，刻起来也费工，书坊用不起。";
+  } else {
+    msg = "字口清楚，可泥胎太软，一按就碎。得先入火烧硬。";
+    $("#g4FireRow").style.display = "flex";
+  }
+  $("#g4Result").textContent = msg;
+  logAdd("#g4Log", "试印 " + M4[G4.mat] + " → " + (G4.mat === "clay" ? "待烧制" : "不合适"));
+});
+
+$("#g4Fire").addEventListener("click", function(){
+  if(G4.done) return;
+  G4.done = true;
+  $("#g4Result").textContent = "烧过的泥字又硬又轻，印出来棱角分明——就用它。";
+  $("#g4FireRow").style.display = "none";
+  $("#g4GoRow").style.display = "flex";
+  logAdd("#g4Log", "入火烧硬：胶泥活字 → 可行");
+});
+
+$("#g4Go").addEventListener("click", function(){
+  $("#printFrame").src = "print.html?embed=1&t=" + Date.now();
+  show("print");
 });
 
 /* ============ 第四章：印刷（iframe 回传） ============ */
@@ -730,16 +851,24 @@ $("#btnFree").addEventListener("click", function(){ location.href = "print.html"
     RUN.i = 3; RUN.chapStart = Date.now();
     RUN.totalStart = Date.now() - 243000;
     RUN.splits = [42000, 51000, 38000, 90000];
+    RUN.tries = [3, 2, 4, 1];
     finishRun();
     return;
   }
   if(q.get("story")){ startRun(); return; }
+  if(q.get("print")){
+    startRun(); enterChapter(3);
+    $("#printFrame").src = "print.html?embed=1&t=" + Date.now();
+    show("print");
+    return;
+  }
   var ch = q.get("ch");
   if(ch){
     startRun();
     var i = Math.max(0, Math.min(CHAPTERS.length - 1, (parseInt(ch, 10) || 1) - 1));
     enterChapter(i);
     if(q.get("go")) launchChapter();
+    if(q.get("ratio")){ G3.picked = ["salt", "sulf", "char"]; $("#g3Burn").click(); }
   }
   if(q.get("win")){
     setTimeout(completeChapter, 300);
